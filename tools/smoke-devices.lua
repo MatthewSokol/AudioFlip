@@ -35,7 +35,7 @@ EXPECT("no favorites: next device", ns.CurrentIndex() == 3)
 ns.Flip()
 EXPECT("no favorites: wraps around", ns.CurrentIndex() == 0)
 local hints = 0
-for i = before + 1, #CHAT do if CHAT[i]:find("tick two") then hints = hints + 1 end end
+for i = before + 1, #CHAT do if CHAT[i]:find("give two") then hints = hints + 1 end end
 EXPECT("hint shown once", hints == 1, hints)
 
 -- Favorites: speakers and headphones, by name.

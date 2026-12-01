@@ -116,7 +116,8 @@ C_AddOns = {
 -- Globals AudioFlip checks for on purpose; reading them while they're nil is fine.
 local OPTIONAL = { AudioFlipDB = true, LibStub = true, LibDataBroker = true, Settings = true, AddonCompartmentFrame = true,
   UIDropDownMenu_Initialize = true, CloseDropDownMenus = true, ToggleDropDownMenu = true,
-  UIDropDownMenu_CreateInfo = true, UIDropDownMenu_AddButton = true, BackdropTemplateMixin = true }
+  UIDropDownMenu_CreateInfo = true, UIDropDownMenu_AddButton = true, BackdropTemplateMixin = true,
+  UIDROPDOWNMENU_MENU_VALUE = true }
 UISpecialFrames = {}
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end

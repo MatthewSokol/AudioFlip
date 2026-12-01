@@ -17,7 +17,8 @@ device keeps its own volume. For WoW Forever.
 - **Left-click:** a volume slider for the device you're using (the mouse wheel works on it too). The volume is
   saved for that device.
 - **Right-click:** flip to your next favorite device, at the volume you last used on it.
-- **Shift + right-click:** a menu of every output device: pick one, or tick your favorites.
+- **Shift + right-click:** a menu of every output device: pick one, or give it a color. A device with a color
+  is a favorite, and the bar shows it in that color.
 - **Hover:** the device, its volume and your favorites.
 
 It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.

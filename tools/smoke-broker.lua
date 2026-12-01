@@ -30,13 +30,26 @@ CALL("shift right-click", obj.OnClick, button, "RightButton")
 IsShiftKeyDown = function() return false end
 EXPECT("menu shown", menuShown == 1)
 EXPECT("still on the same device", ns.CurrentIndex() == 2)
--- 2 titles + 3 devices + 3 favorite boxes
+-- 2 titles + 3 devices + 3 color rows
 EXPECT("menu has every device twice", #menuItems == 8, #menuItems)
 EXPECT("current device ticked", menuItems[4].checked == true and not menuItems[3].checked)
+EXPECT("color rows open a submenu", menuItems[7].hasArrow and menuItems[7].value == DEVICES[2])
 CALL("pick speakers", menuItems[3].func)
 EXPECT("picked from the menu", ns.CurrentIndex() == 1)
-CALL("tick favorite", menuItems[7].func, nil, nil, nil, true)
-EXPECT("favorite ticked", ns.IsFavorite(DEVICES[2]))
+-- The color submenu for speakers: no color, then each color.
+menuItems = {}
+UIDROPDOWNMENU_MENU_VALUE = DEVICES[2]
+AudioFlipMenu.__init(AudioFlipMenu, 2)
+EXPECT("submenu: none + every color", #menuItems == 1 + #ns.COLORS, #menuItems)
+EXPECT("no color ticked", menuItems[1].checked == true)
+CALL("pick blue", menuItems[3].func)
+EXPECT("speakers are blue", AudioFlipDB.colors[DEVICES[2]] == "blue" and ns.IsFavorite(DEVICES[2]))
+EXPECT("bar text in blue", obj.text:find("^|cff4d8cff") ~= nil, obj.text)
+CALL("headphones blue too", function() ns.SetColor(DEVICES[3], "blue") end)
+EXPECT("a color belongs to one device", not ns.IsFavorite(DEVICES[2]) and AudioFlipDB.colors[DEVICES[3]] == "blue")
+ns.SetColor(DEVICES[3], nil)
+ns.SetColor(DEVICES[2], "teal")
+EXPECT("teal has the default icon", obj.icon == ns.ICON)
 
 -- Left-click opens the slider; moving it sets and saves the volume.
 CALL("left-click", obj.OnClick, button, "LeftButton")
@@ -45,7 +58,7 @@ EXPECT("slider at the volume", AudioFlipVolumeSlider:GetValue() == 50, AudioFlip
 AudioFlipVolumeSlider:SetValue(30)
 EXPECT("slider sets volume", CVARS.Sound_MasterVolume == "0.3", CVARS.Sound_MasterVolume)
 EXPECT("saved for this device", AudioFlipDB.volumes[DEVICES[2]] == 0.3)
-EXPECT("bar text follows", obj.text == "Speakers 30%", obj.text)
+EXPECT("bar text follows", obj.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") == "Speakers 30%", obj.text)
 CALL("wheel", AudioFlipVolumeSlider:GetScript("OnMouseWheel"), AudioFlipVolumeSlider, 1)
 EXPECT("wheel up 5%", CVARS.Sound_MasterVolume == "0.35", CVARS.Sound_MasterVolume)
 CALL("left-click again", obj.OnClick, button, "LeftButton")
@@ -57,4 +70,4 @@ local tt = { AddLine = function(_, t) lines[#lines + 1] = t end,
   AddDoubleLine = function(_, a, b) lines[#lines + 1] = a .. ": " .. b end }
 CALL("tooltip", obj.OnTooltipShow, tt)
 EXPECT("tooltip names the device", lines[2] == "Device: " .. DEVICES[2], lines[2])
-EXPECT("tooltip lists favorites", lines[4] == "Favorites: " .. DEVICES[2], lines[4])
+EXPECT("tooltip lists favorites in color", lines[4] == "Favorites: " .. ns.Colored(DEVICES[2], "Speakers"), lines[4])
