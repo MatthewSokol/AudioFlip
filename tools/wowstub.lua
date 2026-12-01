@@ -106,6 +106,7 @@ wipe = function(t) for k in pairs(t) do t[k] = nil end return t end
 unpack = table.unpack
 strmatch, format = string.match, string.format
 tinsert, tremove = table.insert, table.remove
+securecallfunction = function(fn, ...) return fn(...) end
 
 STUB_VERSION = "v0.1.0-1-gabc1234" -- a dev build (git describe output)
 C_AddOns = {
@@ -113,7 +114,7 @@ C_AddOns = {
 }
 
 -- Globals AudioFlip checks for on purpose; reading them while they're nil is fine.
-local OPTIONAL = { AudioFlipDB = true, LibStub = true, Settings = true, AddonCompartmentFrame = true,
+local OPTIONAL = { AudioFlipDB = true, LibStub = true, LibDataBroker = true, Settings = true, AddonCompartmentFrame = true,
   UIDropDownMenu_Initialize = true, CloseDropDownMenus = true }
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end

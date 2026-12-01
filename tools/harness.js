@@ -49,7 +49,7 @@ function runScript(script) {
   files.forEach((f, i) => {
     lua.lua_newtable(L);
     lua.lua_pushstring(L, to_luastring(f)); lua.lua_setfield(L, -2, to_luastring("name"));
-    lua.lua_pushstring(L, to_luastring(fs.readFileSync(path.join(dir, f), "utf8")));
+    lua.lua_pushstring(L, to_luastring(fs.readFileSync(path.join(dir, ...f.split("\\")), "utf8")));
     lua.lua_setfield(L, -2, to_luastring("src"));
     lua.lua_rawseti(L, -2, i + 1);
   });
