@@ -30,8 +30,8 @@ CALL("shift right-click", obj.OnClick, button, "RightButton")
 IsShiftKeyDown = function() return false end
 EXPECT("menu shown", menuShown == 1)
 EXPECT("still on the same device", ns.CurrentIndex() == 2)
--- 2 titles + 3 devices + 3 color rows
-EXPECT("menu has every device twice", #menuItems == 8, #menuItems)
+-- 2 titles + 3 devices + 3 color rows + Setup
+EXPECT("menu has every device twice, and Setup", #menuItems == 9 and menuItems[9].text == "Setup...", #menuItems)
 EXPECT("current device ticked", menuItems[4].checked == true and not menuItems[3].checked)
 EXPECT("color rows open a submenu", menuItems[7].hasArrow and menuItems[7].value == DEVICES[2])
 CALL("pick speakers", menuItems[3].func)
