@@ -19,8 +19,8 @@ Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it)
 ### 2.1 Bar button, rotation icons, setup window, commands (#1 to #8) [beta]
 
 - [ ] 2.1.1 After a full game restart, no Lua errors from Audio Flip at login (`/console scriptErrors 1`). *auto validated (BugGrabber)*
-- [ ] 2.1.2 About 3 seconds after the first login, the setup window opens: the Audio Flip icon, the intro, one row per output (the one in use marked), an icon dropdown on each, Chat log, Done.
-- [ ] 2.1.3 In the setup window, give two outputs an icon each: each dropdown shows the ten icons (pictures, names in their colors), each row then shows its icon, and a taken icon says whose it is.
+- [ ] 2.1.2 About 3 seconds after the first login, the setup window opens: the Audio Flip icon, the intro, a bank of ten icons, one row per output (the one in use marked) with an empty slot, Chat log, Done.
+- [ ] 2.1.3 In the setup window, drag an icon from the bank onto one output, and click another icon then another output: each row shows its icon, and used icons dim in the bank. Drag one row's icon onto another row (it moves), drag one back onto the bank (out of the rotation), right-click a row (out).
 - [ ] 2.1.4 Press Done, `/reload`: the window doesn't open again. `/aflip` and `/aflip settings` open it.
 - [ ] 2.1.5 Titan Panel shows an "Audio Flip" button (Titan's plugin menu > Data Broker, or it's already there): the icon, then the output in use with its icon, its name in that color, then its volume.
 - [ ] 2.1.6 Right-click the button: the sound moves to the other output in your rotation (you hear it switch), and the icon, text and color follow. Right-click again: back.

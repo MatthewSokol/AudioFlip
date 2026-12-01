@@ -15,8 +15,9 @@ device keeps its own volume. For WoW Forever.
 
 ## Setup
 
-The first time you log in, Audio Flip shows your outputs. Give an icon to each one you use: those are your
-rotation. Press Done, and you're set.
+The first time you log in, Audio Flip shows a bank of icons and your outputs. Drag an icon onto each output you
+use (or click the icon, then the output): those are your rotation. Drag an icon to another output to move it,
+back onto the bank or right-click the output to take it out. Press Done, and you're set.
 
 ![A speaker icon](docs/icons/blue-speaker.png)
 
