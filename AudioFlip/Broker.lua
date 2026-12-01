@@ -21,71 +21,6 @@ local function Refresh()
 end
 table.insert(ns.onChange, Refresh)
 
--- Volume slider, under (or over) the bar button. Its value is 0..100; moving it saves that device's volume.
-local panel, slider, title, updating
-local function BuildPanel()
-    panel = CreateFrame("Frame", "AudioFlipVolume", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    panel:SetSize(200, 64)
-    panel:SetFrameStrata("DIALOG")
-    panel:SetClampedToScreen(true)
-    panel:EnableMouse(true)
-    if panel.SetBackdrop then
-        panel:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
-            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 16, edgeSize = 16,
-            insets = { left = 4, right = 4, top = 4, bottom = 4 } })
-        panel:SetBackdropColor(0, 0, 0, 0.9)
-    end
-    title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    title:SetPoint("TOP", 0, -10)
-    slider = CreateFrame("Slider", "AudioFlipVolumeSlider", panel, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    slider:SetOrientation("HORIZONTAL")
-    slider:SetSize(170, 16)
-    slider:SetPoint("BOTTOM", 0, 12)
-    slider:SetMinMaxValues(0, 100)
-    slider:SetValueStep(1)
-    slider:SetThumbTexture("Interface\\Buttons\\UI-SliderBar-Button-Horizontal")
-    if slider.SetBackdrop then
-        slider:SetBackdrop({ bgFile = "Interface\\Buttons\\UI-SliderBar-Background",
-            edgeFile = "Interface\\Buttons\\UI-SliderBar-Border", tile = true, tileSize = 8, edgeSize = 8,
-            insets = { left = 3, right = 3, top = 6, bottom = 6 } })
-    end
-    slider:SetScript("OnValueChanged", function(_, value)
-        if updating then return end
-        ns.SetVolume(math.floor(value + 0.5) / 100)
-    end)
-    slider:EnableMouseWheel(true)
-    slider:SetScript("OnMouseWheel", function(_, delta) ns.NudgeVolume(delta * 0.05) end)
-    tinsert(UISpecialFrames, "AudioFlipVolume") -- Escape closes it
-    panel:Hide()
-end
-
-local function RefreshPanel()
-    if not (panel and panel:IsShown()) then return end
-    title:SetText(ns.ShortName(ns.CurrentName()) .. ": " .. ns.Percent())
-    updating = true
-    slider:SetValue(math.floor(ns.GetVolume() * 100 + 0.5))
-    updating = false
-end
-table.insert(ns.onChange, RefreshPanel)
-
--- Opens the slider by the bar button (or the cursor's side of the screen), or closes it if it's open.
-function ns.ToggleVolume(anchor)
-    if not panel then BuildPanel() end
-    if panel:IsShown() then panel:Hide(); return end
-    panel:ClearAllPoints()
-    local y
-    if anchor and anchor.GetCenter then y = select(2, anchor:GetCenter()) end
-    if y and UIParent:GetHeight() and y > UIParent:GetHeight() / 2 then
-        panel:SetPoint("TOP", anchor, "BOTTOM", 0, -2)
-    elseif y then
-        panel:SetPoint("BOTTOM", anchor, "TOP", 0, 2)
-    else
-        panel:SetPoint("CENTER")
-    end
-    panel:Show()
-    RefreshPanel()
-end
-
 -- Shift + right-click: every device (pick one), then favorites (tick the ones right-click flips between).
 local menu
 function ns.OpenDeviceMenu(anchor)
@@ -101,9 +36,9 @@ function ns.OpenDeviceMenu(anchor)
         head.text, head.isTitle, head.notCheckable = "Output device", true, true
         Add(head)
         for _, d in ipairs(ns.Devices()) do
-            local saved = ns.DB().volumes[d.name]
+            local saved = ns.Saved(d.name)
             local info = UIDropDownMenu_CreateInfo()
-            info.text = ns.Colored(d.name) .. (saved and ("  |cff888888" .. ns.Percent(saved) .. "|r") or "")
+            info.text = ns.Colored(d.name) .. (saved and saved.master and ("  |cff888888" .. ns.Percent(saved.master) .. "|r") or "")
             info.checked = d.index == ns.CurrentIndex()
             info.func = function() ns.SwitchTo(d.index); CloseDropDownMenus() end
             Add(info)
@@ -129,12 +64,16 @@ end
 local function Tooltip(tt)
     tt:AddLine("Audio Flip")
     tt:AddDoubleLine("Device", ns.CurrentName(), 1, 1, 1, 1, 1, 1)
-    tt:AddDoubleLine("Volume", ns.Percent(), 1, 1, 1, 1, 1, 1)
+    for _, ch in ipairs(ns.CHANNELS) do
+        local on = ns.IsOn(ch.key)
+        tt:AddDoubleLine(ch.label, ns.Percent(ns.GetVolume(ch.key)) .. (on and "" or " (off)"),
+            1, 1, 1, on and 1 or 0.5, on and 1 or 0.5, on and 1 or 0.5)
+    end
     local favs = {}
     for _, name in ipairs(ns.DB().favorites) do favs[#favs + 1] = ns.Colored(name, ns.ShortName(name)) end
     tt:AddDoubleLine("Rotation", #favs > 0 and table.concat(favs, ", ") or "none yet", 1, 1, 1, 0.7, 0.7, 0.7)
     tt:AddLine(" ")
-    tt:AddLine("Left-click: volume slider", 0.6, 0.6, 0.6)
+    tt:AddLine("Left-click: mixer (every channel, saved for this output)", 0.6, 0.6, 0.6)
     tt:AddLine("Right-click: next output in the rotation", 0.6, 0.6, 0.6)
     tt:AddLine("Shift + right-click: all outputs and their icons", 0.6, 0.6, 0.6)
 end

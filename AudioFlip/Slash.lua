@@ -7,10 +7,10 @@ local function Esc(t) return (tostring(t):gsub("|", "||")) end
 local function List()
     Print("outputs (/aflip use <number> switches; /aflip icon <number> <icon||none> puts one in the rotation):")
     for _, d in ipairs(ns.Devices()) do
-        local c, saved = ns.ColorOf(d.name), ns.DB().volumes[d.name]
+        local c, saved = ns.ColorOf(d.name), ns.Saved(d.name)
         print(("  %d. %s%s%s%s"):format(d.index + 1, ns.Colored(d.name),
             c and ("  " .. ns.IconLabel(c, 14)) or "",
-            saved and ("  |cff888888" .. ns.Percent(saved) .. "|r") or "",
+            saved and saved.master and ("  |cff888888" .. ns.Percent(saved.master) .. "|r") or "",
             d.index == ns.CurrentIndex() and "  |cff33ff99(in use)|r" or ""))
     end
 end
@@ -28,13 +28,28 @@ end
 
 local function Now() Print(("%s at %s."):format(ns.Colored(ns.CurrentName()), ns.Percent())) end
 
+local function Channels()
+    local parts = {}
+    for _, ch in ipairs(ns.CHANNELS) do
+        parts[#parts + 1] = ("%s %s%s"):format(ch.label, ns.Percent(ns.GetVolume(ch.key)), ns.IsOn(ch.key) and "" or " (off)")
+    end
+    Print(("%s: %s."):format(ns.Colored(ns.CurrentName()), table.concat(parts, ", ")))
+end
+
+-- /aflip volume [channel] [0-100 | +N | -N | on | off]; no channel means master, nothing at all lists them.
+local USAGE = "usage: /aflip volume [master||sfx||music||ambience||dialog] 0-100 (or +10, -10, on, off)"
 local function Volume(arg)
+    local first, rest = arg:match("^(%S*)%s*(.-)$")
+    local ch = ns.Channel(first)
+    if ch then arg = rest else ch = ns.Channel("master") end
+    arg = arg:lower()
+    if arg == "" then return Channels() end
+    if arg == "on" or arg == "off" then ns.SetOn(ch.key, arg == "on"); return Channels() end
     local sign, num = arg:match("^([+-]?)(%d+)%%?$")
-    if not num then
-        if arg ~= "" then Print("usage: /aflip volume 0-100 (or +10, -10)"); return end
-    elseif sign == "" then ns.SetVolume(tonumber(num) / 100)
-    else ns.NudgeVolume(tonumber(sign .. num) / 100) end
-    Now()
+    if not num then Print(USAGE); return end
+    if sign == "" then ns.SetVolume(tonumber(num) / 100, ch.key)
+    else ns.NudgeVolume(tonumber(sign .. num) / 100, ch.key) end
+    Channels()
 end
 
 local function Color(arg)
@@ -60,7 +75,9 @@ local function Help()
     print("  /aflip list  - every output, its icon and saved volume")
     print("  /aflip use <number or name>  - switch to an output")
     print("  /aflip icon <number> <icon||none>  - give an output an icon (puts it in the rotation) or take it away")
-    print("  /aflip volume [0-100 || +N || -N]  - this output's volume; /aflip up || down  - 5% louder or quieter")
+    print("  /aflip volume  - every channel (master, sfx, music, ambience, dialog) for this output")
+    print("  /aflip volume [channel] 0-100 || +N || -N || on || off  - set one (master if no channel)")
+    print("  /aflip up || down  - master 5% louder or quieter")
     print("  /aflip log off || basic || verbose  - chat logging; /aflip log shows it")
     print("  Key bindings: Esc > Options > Keybindings > AddOns > Audio Flip")
 end
@@ -99,7 +116,7 @@ BINDING_HEADER_AUDIOFLIP = "Audio Flip"
 BINDING_NAME_AUDIOFLIP_FLIP = "Flip to the next output in the rotation"
 BINDING_NAME_AUDIOFLIP_VOLUP = "Volume up 5% (this output)"
 BINDING_NAME_AUDIOFLIP_VOLDOWN = "Volume down 5% (this output)"
-BINDING_NAME_AUDIOFLIP_SLIDER = "Show or hide the volume slider"
+BINDING_NAME_AUDIOFLIP_SLIDER = "Show or hide the mixer"
 function AudioFlip_Flip() if ns.DB() then ns.Flip() end end
 function AudioFlip_VolumeUp() if ns.DB() then ns.NudgeVolume(0.05) end end
 function AudioFlip_VolumeDown() if ns.DB() then ns.NudgeVolume(-0.05) end end

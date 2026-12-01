@@ -18,5 +18,6 @@ Core.lua
 Devices.lua
 Colors.lua
 Setup.lua
+Mixer.lua
 Broker.lua
 Slash.lua
