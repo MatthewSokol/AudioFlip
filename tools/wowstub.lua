@@ -28,7 +28,7 @@ local function stub(name)
       if k == "SetValue" then
         rawset(t, "__value", a[1])
         local fn = rawget(t, "__s_OnValueChanged")
-        if fn then fn(t, a[1], USER_INPUT) end
+        if fn then fn(t, a[1], true) end
         return
       end
       if k == "IsShown" or k == "IsVisible" then return rawget(t, "__shown") or false end
@@ -115,7 +115,9 @@ C_AddOns = {
 
 -- Globals AudioFlip checks for on purpose; reading them while they're nil is fine.
 local OPTIONAL = { AudioFlipDB = true, LibStub = true, LibDataBroker = true, Settings = true, AddonCompartmentFrame = true,
-  UIDropDownMenu_Initialize = true, CloseDropDownMenus = true }
+  UIDropDownMenu_Initialize = true, CloseDropDownMenus = true, ToggleDropDownMenu = true,
+  UIDropDownMenu_CreateInfo = true, UIDropDownMenu_AddButton = true, BackdropTemplateMixin = true }
+UISpecialFrames = {}
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end
   print("UNDEFINED global read: " .. tostring(k))

@@ -13,3 +13,4 @@ Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
 
 Core.lua
 Devices.lua
+Broker.lua
