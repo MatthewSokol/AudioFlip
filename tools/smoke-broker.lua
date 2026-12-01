@@ -1,0 +1,60 @@
+-- The bar button: its text, tooltip, clicks, volume slider and device menu.
+DEVICES = { "System Default", "Speakers (Test Audio)", "Headphones (Test USB)" }
+CVARS.Sound_OutputDriverIndex, CVARS.Sound_MasterVolume = "1", "0.5"
+
+-- A menu system that records what it was asked to show.
+local menuItems, menuShown = {}, 0
+UIDropDownMenu_CreateInfo = function() return {} end
+UIDropDownMenu_AddButton = function(info) menuItems[#menuItems + 1] = info end
+UIDropDownMenu_Initialize = function(frame, init) frame.__init = init end
+ToggleDropDownMenu = function(_, _, frame) menuShown = menuShown + 1; menuItems = {}; frame.__init(frame, 1) end
+CloseDropDownMenus = function() end
+
+local ns = LOGIN()
+local obj = LibStub("LibDataBroker-1.1"):GetDataObjectByName("Audio Flip")
+EXPECT("data object made", obj ~= nil)
+EXPECT("is a data source", obj and obj.type == "data source")
+EXPECT("text shows device and volume", obj.text == "Speakers 50%", obj.text)
+EXPECT("short name", ns.ShortName("Speakers (Realtek(R) Audio)") == "Speakers")
+EXPECT("short name without brackets", ns.ShortName("HDMI Out") == "HDMI Out")
+
+local button = CreateFrame("Button", "TestBarButton")
+-- Right-click flips (no favorites: next device); text follows.
+CALL("right-click", obj.OnClick, button, "RightButton")
+EXPECT("right-click went to the next device", ns.CurrentIndex() == 2)
+EXPECT("text follows", obj.text == "Headphones 50%", obj.text)
+
+-- Shift + right-click opens the menu instead of flipping.
+IsShiftKeyDown = function() return true end
+CALL("shift right-click", obj.OnClick, button, "RightButton")
+IsShiftKeyDown = function() return false end
+EXPECT("menu shown", menuShown == 1)
+EXPECT("still on the same device", ns.CurrentIndex() == 2)
+-- 2 titles + 3 devices + 3 favorite boxes
+EXPECT("menu has every device twice", #menuItems == 8, #menuItems)
+EXPECT("current device ticked", menuItems[4].checked == true and not menuItems[3].checked)
+CALL("pick speakers", menuItems[3].func)
+EXPECT("picked from the menu", ns.CurrentIndex() == 1)
+CALL("tick favorite", menuItems[7].func, nil, nil, nil, true)
+EXPECT("favorite ticked", ns.IsFavorite(DEVICES[2]))
+
+-- Left-click opens the slider; moving it sets and saves the volume.
+CALL("left-click", obj.OnClick, button, "LeftButton")
+EXPECT("slider open", AudioFlipVolume and AudioFlipVolume:IsShown())
+EXPECT("slider at the volume", AudioFlipVolumeSlider:GetValue() == 50, AudioFlipVolumeSlider:GetValue())
+AudioFlipVolumeSlider:SetValue(30)
+EXPECT("slider sets volume", CVARS.Sound_MasterVolume == "0.3", CVARS.Sound_MasterVolume)
+EXPECT("saved for this device", AudioFlipDB.volumes[DEVICES[2]] == 0.3)
+EXPECT("bar text follows", obj.text == "Speakers 30%", obj.text)
+CALL("wheel", AudioFlipVolumeSlider:GetScript("OnMouseWheel"), AudioFlipVolumeSlider, 1)
+EXPECT("wheel up 5%", CVARS.Sound_MasterVolume == "0.35", CVARS.Sound_MasterVolume)
+CALL("left-click again", obj.OnClick, button, "LeftButton")
+EXPECT("second left-click closes it", not AudioFlipVolume:IsShown())
+EXPECT("Escape closes it", UISpecialFrames[1] == "AudioFlipVolume")
+
+local lines = {}
+local tt = { AddLine = function(_, t) lines[#lines + 1] = t end,
+  AddDoubleLine = function(_, a, b) lines[#lines + 1] = a .. ": " .. b end }
+CALL("tooltip", obj.OnTooltipShow, tt)
+EXPECT("tooltip names the device", lines[2] == "Device: " .. DEVICES[2], lines[2])
+EXPECT("tooltip lists favorites", lines[4] == "Favorites: " .. DEVICES[2], lines[4])

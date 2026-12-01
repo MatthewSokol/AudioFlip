@@ -1,23 +1,31 @@
 # Audio Flip
 
-A World of Warcraft (WoW Forever) addon that flips the game's sound between your favorite output devices,
-such as speakers and headphones, from a button on Titan Panel or any other LibDataBroker bar. Each device keeps
-its own volume.
+Switch the game's sound between speakers and headphones from a button on Titan Panel or Bazooka, and each
+device keeps its own volume. For WoW Forever.
 
-> Work in progress: the features below are being built.
-
-## On the bar
-
-- **Left-click:** a volume slider for the device you're using. The volume is saved for that device.
-- **Right-click:** flip to your next favorite device, at the volume you last used on it.
-- **Shift + right-click:** a menu of every output device: pick one, or tick your favorites.
+> Work in progress: screenshots and the first release are on the way.
 
 ## What makes Audio Flip different
 
-- It lives on your bar: Titan Panel, and any LibDataBroker display (FuBar through Broker2FuBar, ChocolateBar,
-  Bazooka...).
-- One click flips between just your favorites, and each one comes back at its own volume.
+- It lives on your bar. Good sound-device switchers already exist, but none of them sit on Titan Panel or
+  Bazooka; Audio Flip is a Broker button, so it does.
+- Right-click flips between just your favorite devices, not every device Windows knows about.
+- Each device comes back at the volume you last used on it, however you changed it.
+
+## On the bar
+
+- **Left-click:** a volume slider for the device you're using (the mouse wheel works on it too). The volume is
+  saved for that device.
+- **Right-click:** flip to your next favorite device, at the volume you last used on it.
+- **Shift + right-click:** a menu of every output device: pick one, or tick your favorites.
+- **Hover:** the device, its volume and your favorites.
+
+It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.
 
 ## Commands
 
 `/aflip` or `/audioflip`; `/aflip help` lists them.
+
+## License
+
+MIT. Embeds LibStub, CallbackHandler-1.0 and LibDataBroker-1.1, each under its own license.

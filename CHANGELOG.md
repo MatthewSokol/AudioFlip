@@ -4,4 +4,5 @@
 
 ### Added
 
-- Switch sound output devices, with each device keeping its own volume, and flip between your favorite devices.
+- A bar button for Titan Panel and Bazooka (any LibDataBroker display): left-click for a volume slider, right-click to flip to your next favorite device, Shift + right-click for a menu of every device and your favorites.
+- Each device keeps its own volume.
