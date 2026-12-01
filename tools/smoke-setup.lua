@@ -14,16 +14,16 @@ local ns = LOGIN() -- runs the timers: the first-run window opens
 -- Dropdowns are numbered as made: the chat log one first, then one per row.
 LOGDD, ROW1DD, ROW2DD = AudioFlipSetupDropDown1, AudioFlipSetupDropDown2, AudioFlipSetupDropDown3
 EXPECT("opens on first login", AudioFlipSetup and AudioFlipSetup:IsShown())
-EXPECT("first row's dropdown says no color", ROW1DD.__ddtext == "No color", ROW1DD.__ddtext)
+EXPECT("first row dropdown says no icon", ROW1DD.__ddtext == "No icon", ROW1DD.__ddtext)
 EXPECT("chat log dropdown shows off", LOGDD.__ddtext == "Off", LOGDD.__ddtext)
 
 -- Open the second row's dropdown (speakers) and pick Green.
 menus = {}
 ROW2DD.__init(ROW2DD, 1)
 EXPECT("row dropdown lists no color + colors", #menus == 1 + #ns.COLORS, #menus)
-CALL("pick green", menus[4].func)
-EXPECT("speakers green", AudioFlipDB.colors[DEVICES[2]] == "green")
-EXPECT("row text follows", ROW2DD.__ddtext:find("Green") ~= nil, ROW2DD.__ddtext)
+CALL("pick emerald", menus[4].func)
+EXPECT("speakers emerald", AudioFlipDB.colors[DEVICES[2]] == "emerald")
+EXPECT("row text follows, with the icon", ROW2DD.__ddtext:find("Icon%-emerald:14") and ROW2DD.__ddtext:find("Emerald"), ROW2DD.__ddtext)
 
 -- Chat log choices: off, basic, verbose (dev build).
 menus = {}

@@ -4,8 +4,8 @@
 
 ### Added
 
-- A bar button for Titan Panel and Bazooka (any LibDataBroker display): left-click for a volume slider, right-click to flip to your next favorite device, Shift + right-click for a menu of every device and your favorites.
-- Each device keeps its own volume.
-- Give a device a color to make it a favorite: the bar shows the device in use in its color.
-- A setup window on first login: your outputs, a color for each favorite, and the chat log level. Shift + right-click > Setup opens it again.
-- Slash commands (`/aflip flip`, `list`, `use`, `color`, `volume`, `up`, `down`, `log`) and key bindings for flip, volume up and down, and the slider.
+- A bar button for Titan Panel and Bazooka (any LibDataBroker display): left-click for a volume slider, right-click to flip to the next output in your rotation, Shift + right-click for a menu of every output and its icon.
+- Each output keeps its own volume.
+- Give an output one of ten icons to put it in your rotation: the bar shows the output in use with its icon and in its color.
+- A setup window on first login: your outputs, an icon for each one in the rotation, and the chat log level. Shift + right-click > Setup opens it again.
+- Slash commands (`/aflip flip`, `list`, `use`, `icon`, `volume`, `up`, `down`, `log`) and key bindings for flip, volume up and down, and the slider.
