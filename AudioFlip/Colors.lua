@@ -4,29 +4,28 @@
 local _, ns = ...
 
 local function Icon(key) return [[Interface\AddOns\AudioFlip\Media\Icon-]] .. key end
-ns.COLORS = {
-    { key = "teal",     label = "Teal",     r = 0.25, g = 0.90, b = 0.85 },
-    { key = "blue",     label = "Blue",     r = 0.25, g = 0.65, b = 1.00 },
-    { key = "emerald",  label = "Emerald",  r = 0.25, g = 0.85, b = 0.45 },
-    { key = "jade",     label = "Jade",     r = 0.50, g = 1.00, b = 0.65 },
-    { key = "violet",   label = "Violet",   r = 0.70, g = 0.35, b = 1.00 },
-    { key = "amethyst", label = "Amethyst", r = 0.85, g = 0.60, b = 1.00 },
-    { key = "magenta",  label = "Magenta",  r = 1.00, g = 0.30, b = 0.75 },
-    { key = "ember",    label = "Ember",    r = 1.00, g = 0.55, b = 0.15 },
-    { key = "flame",    label = "Flame",    r = 1.00, g = 0.35, b = 0.20 },
-    { key = "gold",     label = "Gold",     r = 1.00, g = 0.80, b = 0.25 },
-}
+-- Five colors, each as a speaker and as headphones. The key is the icon's file name.
+ns.COLORS = {}
+for _, c in ipairs({
+    { "silver", "Silver", 0.80, 0.88, 0.95 }, { "blue", "Blue", 0.30, 0.60, 1.00 },
+    { "purple", "Purple", 0.75, 0.40, 1.00 }, { "gold", "Gold", 1.00, 0.78, 0.20 },
+    { "red", "Red", 1.00, 0.25, 0.25 },
+}) do
+    for _, kind in ipairs({ { "speaker", "speaker" }, { "headphones", "headphones" } }) do
+        ns.COLORS[#ns.COLORS + 1] = { key = c[1] .. "-" .. kind[1], label = c[2] .. " " .. kind[2],
+            r = c[3], g = c[4], b = c[5] }
+    end
+end
 local BY_KEY = {}
 for _, c in ipairs(ns.COLORS) do c.icon = Icon(c.key); BY_KEY[c.key] = c end
 -- "|T...|t Teal": the icon inline, for menus and chat.
 function ns.IconLabel(c, size) return ("|T%s:%d|t %s"):format(c.icon, size or 16, c.label) end
 
--- Test builds before the icon set had six plain colors: keep each output in the rotation, on the nearest icon.
-local OLD = { green = "emerald", purple = "violet", orange = "ember", red = "flame" }
+-- Test builds had other icon sets: keep each output in the rotation, on a free icon of this set.
 table.insert(ns.onLoad, function()
     local colors = ns.DB().colors
     for name, key in pairs(colors) do
-        if not BY_KEY[key] then colors[name] = OLD[key] or nil end
+        if not BY_KEY[key] then colors[name] = nil end
     end
     for name in pairs(colors) do if not ns.IsFavorite(name) then colors[name] = nil end end
     for _, name in ipairs(ns.DB().favorites) do colors[name] = colors[name] or ns.FreeColor() end

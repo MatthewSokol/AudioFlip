@@ -21,9 +21,9 @@ EXPECT("chat log dropdown shows off", LOGDD.__ddtext == "Off", LOGDD.__ddtext)
 menus = {}
 ROW2DD.__init(ROW2DD, 1)
 EXPECT("row dropdown lists no color + colors", #menus == 1 + #ns.COLORS, #menus)
-CALL("pick emerald", menus[4].func)
-EXPECT("speakers emerald", AudioFlipDB.colors[DEVICES[2]] == "emerald")
-EXPECT("row text follows, with the icon", ROW2DD.__ddtext:find("Icon%-emerald:14") and ROW2DD.__ddtext:find("Emerald"), ROW2DD.__ddtext)
+CALL("pick blue speaker", menus[4].func)
+EXPECT("speakers: blue speaker", AudioFlipDB.colors[DEVICES[2]] == "blue-speaker")
+EXPECT("row text follows, with the icon", ROW2DD.__ddtext:find("Icon%-blue%-speaker:14") and ROW2DD.__ddtext:find("Blue speaker"), ROW2DD.__ddtext)
 
 -- Chat log choices: off, basic, verbose (dev build).
 menus = {}

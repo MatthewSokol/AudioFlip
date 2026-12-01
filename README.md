@@ -18,9 +18,9 @@ device keeps its own volume. For WoW Forever.
 The first time you log in, Audio Flip shows your outputs. Give an icon to each one you use: those are your
 rotation. Press Done, and you're set.
 
-![The ten icons](docs/icons/teal.png)
+![A speaker icon](docs/icons/blue-speaker.png)
 
-Ten icons: Teal, Blue, Emerald, Jade, Violet, Amethyst, Magenta, Ember, Flame and Gold.
+Ten icons: a speaker and headphones in each of silver, blue, purple, gold and red.
 
 ## On the bar
 

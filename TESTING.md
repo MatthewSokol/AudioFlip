@@ -29,6 +29,6 @@ Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it)
 - [ ] 2.1.9 Change the volume with the game's own Sound settings, flip away and back: the game-slider volume came back.
 - [ ] 2.1.10 Shift + right-click the button: a menu of every output in its color with its saved volume (pick one switches), a Rotation section with an icon submenu per output, and Setup... at the bottom.
 - [ ] 2.1.11 Hover the button: the output, volume, the rotation in its colors, and the three click hints.
-- [ ] 2.1.12 `/aflip list`, `/aflip use 2`, `/aflip flip`, `/aflip volume 40`, `/aflip up`, `/aflip icon 2 blue` each do what `/aflip help` says.
+- [ ] 2.1.12 `/aflip list`, `/aflip use 2`, `/aflip flip`, `/aflip volume 40`, `/aflip up`, `/aflip icon 2 blue-speaker` each do what `/aflip help` says.
 - [ ] 2.1.13 Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, slider each work.
 - [ ] 2.1.14 With Bazooka (if you use it): the same button shows there, and the three clicks work the same.
