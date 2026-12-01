@@ -1,55 +1,145 @@
--- The setup window (also the settings): your outputs, a color for each one you want as a favorite, and the
--- chat log level. It opens by itself until you press Done once; after that /aflip or Shift + right-click opens it.
+-- The setup window (also the settings): a bank of the ten icons, and one row per output. Drag an icon onto an
+-- output to put it in the rotation (or click the icon, then the output); drag it off, back onto the bank, or
+-- right-click it to take the output out. It opens by itself until you press Done once; after that /aflip or
+-- Shift + right-click > Setup opens it.
 local _, ns = ...
 
-local ROW_H, WIDTH = 30, 420
-local frame, rows, logDD = nil, {}, nil
-local ddCount = 0
+local WIDTH, BANK, SLOT, ROW_H = 440, 36, 32, 38
+local frame, bank, rows, logDD = nil, {}, {}, nil
+local carry -- the icon on the cursor while dragging or after a click: { key = ..., from = device or nil }
+ns.setupRows, ns.setupBank = rows, bank -- for the smoke tests
 
--- A dropdown whose menu is filled by fill(add) at open; its text is set by the caller.
-local function DropDown(parent, width, fill)
-    ddCount = ddCount + 1
-    local dd = CreateFrame("Frame", "AudioFlipSetupDropDown" .. ddCount, parent, "UIDropDownMenuTemplate")
-    UIDropDownMenu_SetWidth(dd, width)
-    UIDropDownMenu_Initialize(dd, function(_, level)
-        fill(function(info) UIDropDownMenu_AddButton(info, level) end)
+local function Tip(owner, title, text)
+    owner:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:AddLine(title())
+        local t = text and text()
+        if t then GameTooltip:AddLine(t, 0.8, 0.8, 0.8, true) end
+        GameTooltip:Show()
     end)
-    return dd
+    owner:SetScript("OnLeave", function() GameTooltip:Hide() end)
 end
 
-local function ColorText(name)
-    local c = ns.ColorOf(name)
-    return c and ns.IconLabel(c, 14) or "No icon"
+-- The icon that follows the cursor.
+local cursor
+local function ShowCarry()
+    if not cursor then
+        cursor = CreateFrame("Frame", "AudioFlipCarry", UIParent)
+        cursor:SetSize(SLOT, SLOT)
+        cursor:SetFrameStrata("TOOLTIP")
+        cursor.tex = cursor:CreateTexture(nil, "OVERLAY")
+        cursor.tex:SetAllPoints()
+        cursor:SetScript("OnUpdate", function(self)
+            local x, y = GetCursorPosition()
+            local s = UIParent:GetEffectiveScale() or 1
+            self:ClearAllPoints()
+            self:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x / s, y / s)
+        end)
+    end
+    cursor.tex:SetTexture(ns.COLORS[carry.index].icon)
+    cursor:Show()
+end
+local function DropCarry()
+    carry = nil
+    if cursor then cursor:Hide() end
 end
 
-local function LogChoices(add)
-    for _, level in ipairs(ns.LOG_NAMES) do
-        if level ~= "verbose" or ns.IsDevBuild() or ns.ChatLevel() == "verbose" then
-            local info = UIDropDownMenu_CreateInfo()
-            info.text, info.checked = level:sub(1, 1):upper() .. level:sub(2), ns.ChatLevel() == level
-            info.tooltipTitle, info.tooltipOnButton = info.text, true
-            info.tooltipText = ({ off = "Only replies to your commands, warnings and errors.",
-                basic = "Also a line each time the sound moves to another device.",
-                verbose = "Also detail for chasing problems (test builds)." })[level]
-            info.func = function() ns.SetChatLevel(level); ns.RefreshSetup() end
-            add(info)
+local function IndexOf(key)
+    for i, c in ipairs(ns.COLORS) do if c.key == key then return i end end
+end
+-- Pick up an icon from the bank (from = nil) or from an output's slot (from = that output).
+function ns.PickIcon(key, from)
+    carry = { key = key, index = IndexOf(key), from = from }
+    ShowCarry()
+end
+-- Put the carried icon where the mouse is: on an output (it joins the rotation with that icon), on the bank
+-- (an icon taken from an output leaves the rotation), or anywhere else (nothing changes).
+function ns.DropIcon()
+    if not carry then return end
+    local c = carry
+    DropCarry()
+    for _, r in ipairs(rows) do
+        if r:IsShown() and r:IsMouseOver() then
+            if r.device ~= c.from then ns.SetColor(r.device, c.key) end
+            return
         end
     end
+    if c.from and frame.bankFrame:IsMouseOver() then ns.SetColor(c.from, nil) end
+end
+function ns.CarriedIcon() return carry and carry.key end
+
+local function BankButton(i)
+    local c = ns.COLORS[i]
+    local b = CreateFrame("Button", "AudioFlipBank" .. i, frame.bankFrame)
+    b:SetSize(BANK, BANK)
+    b:SetPoint("TOPLEFT", (i - 1) * (BANK + 4), 0)
+    b.tex = b:CreateTexture(nil, "ARTWORK")
+    b.tex:SetAllPoints()
+    b.tex:SetTexture(c.icon)
+    b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+    b:RegisterForDrag("LeftButton")
+    b:SetScript("OnDragStart", function() ns.PickIcon(c.key) end)
+    b:SetScript("OnDragStop", ns.DropIcon)
+    b:SetScript("OnClick", function()
+        if carry then DropCarry() else ns.PickIcon(c.key) end -- click: carry it; click again: put it back
+    end)
+    Tip(b, function() return ns.Hex(c) .. c.label .. "|r" end, function()
+        for dev, k in pairs(ns.DB().colors) do
+            if k == c.key then return "On " .. ns.ShortName(dev) .. ". Drag it to another output to move it." end
+        end
+        return "Drag onto an output (or click it, then click the output) to put that output in the rotation."
+    end)
+    bank[i] = b
 end
 
 local function Row(i)
     if rows[i] then return rows[i] end
-    local r = CreateFrame("Frame", nil, frame)
-    r:SetSize(WIDTH - 32, ROW_H)
-    r:SetPoint("TOPLEFT", 16, -96 - (i - 1) * ROW_H)
+    local r = CreateFrame("Button", "AudioFlipRow" .. i, frame)
+    r:SetSize(WIDTH - 32, ROW_H - 4)
+    r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    r:RegisterForDrag("LeftButton")
+    r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    r.slot = r:CreateTexture(nil, "ARTWORK")
+    r.slot:SetSize(SLOT, SLOT)
+    r.slot:SetPoint("LEFT", 2, 0)
     r.label = r:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    r.label:SetPoint("LEFT", 0, 0)
-    r.label:SetWidth(230)
+    r.label:SetPoint("LEFT", r.slot, "RIGHT", 10, 0)
+    r.label:SetPoint("RIGHT", -4, 0)
     r.label:SetJustifyH("LEFT")
-    r.dd = DropDown(r, 110, function(add) ns.AddColorChoices(r.device, add) end)
-    r.dd:SetPoint("RIGHT", 16, -2)
+    r:SetScript("OnClick", function(self, button)
+        if carry then ns.DropIcon()
+        elseif button == "RightButton" then ns.SetColor(self.device, nil)
+        else
+            local c = ns.ColorOf(self.device)
+            if c then ns.PickIcon(c.key, self.device) end
+        end
+    end)
+    r:SetScript("OnDragStart", function(self)
+        local c = ns.ColorOf(self.device)
+        if c then ns.PickIcon(c.key, self.device) end
+    end)
+    r:SetScript("OnDragStop", ns.DropIcon)
+    Tip(r, function() return ns.Colored(r.device) end, function()
+        return ns.ColorOf(r.device) and "In the rotation. Drag its icon to another output or back to the bank; right-click to take it out."
+            or "Not in the rotation. Drag an icon here to add it."
+    end)
     rows[i] = r
     return r
+end
+
+local function LogChoices(_, level)
+    for _, name in ipairs(ns.LOG_NAMES) do
+        if name ~= "verbose" or ns.IsDevBuild() or ns.ChatLevel() == "verbose" then
+            local info = UIDropDownMenu_CreateInfo()
+            info.text, info.checked = name:sub(1, 1):upper() .. name:sub(2), ns.ChatLevel() == name
+            info.tooltipTitle, info.tooltipOnButton = info.text, true
+            info.tooltipText = ({ off = "Only replies to your commands, warnings and errors.",
+                basic = "Also a line each time the sound moves to another output.",
+                verbose = "Also detail for chasing problems (test builds)." })[name]
+            info.func = function() ns.SetChatLevel(name); ns.RefreshSetup() end
+            UIDropDownMenu_AddButton(info, level)
+        end
+    end
 end
 
 local function Build()
@@ -62,6 +152,7 @@ local function Build()
     frame:RegisterForDrag("LeftButton")
     frame:SetScript("OnDragStart", frame.StartMoving)
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
+    frame:SetScript("OnHide", DropCarry)
     if frame.SetBackdrop then
         frame:SetBackdrop({ bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
             edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border", tile = true, tileSize = 32, edgeSize = 32,
@@ -75,16 +166,22 @@ local function Build()
     title:SetPoint("LEFT", icon, "RIGHT", 8, 0)
     title:SetText("Audio Flip")
     local intro = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    intro:SetPoint("TOPLEFT", 16, -56)
+    intro:SetPoint("TOPLEFT", 16, -54)
     intro:SetWidth(WIDTH - 32)
     intro:SetJustifyH("LEFT")
-    intro:SetText("Here are your outputs. Give an icon to each one you use: those are your rotation. "
-        .. "Right-click the bar button to flip between them, Shift + right-click to pick any output.")
+    intro:SetText("Drag an icon onto each output you use: those are your rotation. Right-click the bar button to "
+        .. "flip between them. Right-click an output here to take it out.")
+    frame.bankFrame = CreateFrame("Frame", nil, frame)
+    frame.bankFrame:SetSize(#ns.COLORS * (BANK + 4), BANK)
+    frame.bankFrame:SetPoint("TOP", 0, -88)
+    for i = 1, #ns.COLORS do BankButton(i) end
     local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", -4, -4)
     frame.logLabel = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     frame.logLabel:SetText("Chat log")
-    logDD = DropDown(frame, 90, LogChoices)
+    logDD = CreateFrame("Frame", "AudioFlipSetupLog", frame, "UIDropDownMenuTemplate")
+    UIDropDownMenu_SetWidth(logDD, 90)
+    UIDropDownMenu_Initialize(logDD, LogChoices)
     frame.done = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
     frame.done:SetSize(90, 24)
     frame.done:SetText("Done")
@@ -93,19 +190,26 @@ local function Build()
     frame:Hide()
 end
 
--- Lays out one row per output, with its color, then the chat log choice and Done.
+-- Lays out the bank (icons on an output dimmed), one row per output, then the chat log choice and Done.
 function ns.RefreshSetup()
     if not (frame and frame:IsShown()) then return end
+    local used = {}
+    for _, k in pairs(ns.DB().colors) do used[k] = true end
+    for i, c in ipairs(ns.COLORS) do bank[i].tex:SetAlpha(used[c.key] and 0.35 or 1) end
+    local top = -88 - BANK - 14
     local devices = ns.Devices()
     for i, d in ipairs(devices) do
         local r = Row(i)
         r.device = d.name
+        r:ClearAllPoints()
+        r:SetPoint("TOPLEFT", 16, top - (i - 1) * ROW_H)
+        local c = ns.ColorOf(d.name)
+        r.slot:SetTexture(c and c.icon or "Interface\\Buttons\\UI-EmptySlot-Disabled")
         r.label:SetText(ns.Colored(d.name) .. (d.index == ns.CurrentIndex() and "  |cff888888(in use)|r" or ""))
-        UIDropDownMenu_SetText(r.dd, ColorText(d.name))
         r:Show()
     end
     for i = #devices + 1, #rows do rows[i]:Hide() end
-    local bottom = -96 - #devices * ROW_H - 12
+    local bottom = top - #devices * ROW_H - 10
     frame.logLabel:ClearAllPoints()
     frame.logLabel:SetPoint("TOPLEFT", 16, bottom - 8)
     logDD:ClearAllPoints()
