@@ -109,12 +109,12 @@ function ns.OpenDeviceMenu(anchor)
             Add(info)
         end
         local favHead = UIDropDownMenu_CreateInfo()
-        favHead.text, favHead.isTitle, favHead.notCheckable = "Colors (right-click flips between these)", true, true
+        favHead.text, favHead.isTitle, favHead.notCheckable = "Rotation (right-click flips between these)", true, true
         Add(favHead)
         for _, d in ipairs(ns.Devices()) do
             local c = ns.ColorOf(d.name)
             local info = UIDropDownMenu_CreateInfo()
-            info.text = ns.Colored(d.name) .. "  |cff888888" .. (c and c.label or "no color") .. "|r"
+            info.text = ns.Colored(d.name) .. "  |cff888888" .. (c and ns.IconLabel(c, 14) or "no icon") .. "|r"
             info.notCheckable, info.hasArrow, info.value = true, true, d.name
             Add(info)
         end
@@ -132,11 +132,11 @@ local function Tooltip(tt)
     tt:AddDoubleLine("Volume", ns.Percent(), 1, 1, 1, 1, 1, 1)
     local favs = {}
     for _, name in ipairs(ns.DB().favorites) do favs[#favs + 1] = ns.Colored(name, ns.ShortName(name)) end
-    tt:AddDoubleLine("Favorites", #favs > 0 and table.concat(favs, ", ") or "none yet", 1, 1, 1, 0.7, 0.7, 0.7)
+    tt:AddDoubleLine("Rotation", #favs > 0 and table.concat(favs, ", ") or "none yet", 1, 1, 1, 0.7, 0.7, 0.7)
     tt:AddLine(" ")
     tt:AddLine("Left-click: volume slider", 0.6, 0.6, 0.6)
-    tt:AddLine("Right-click: next favorite (devices with a color)", 0.6, 0.6, 0.6)
-    tt:AddLine("Shift + right-click: all devices and their colors", 0.6, 0.6, 0.6)
+    tt:AddLine("Right-click: next output in the rotation", 0.6, 0.6, 0.6)
+    tt:AddLine("Shift + right-click: all outputs and their icons", 0.6, 0.6, 0.6)
 end
 
 table.insert(ns.onLoad, function()

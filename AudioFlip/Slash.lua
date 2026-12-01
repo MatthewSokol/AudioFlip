@@ -5,11 +5,11 @@ local Print = ns.Print
 local function Esc(t) return (tostring(t):gsub("|", "||")) end
 
 local function List()
-    Print("outputs (/aflip use <number> switches; /aflip color <number> <color||none> marks favorites):")
+    Print("outputs (/aflip use <number> switches; /aflip icon <number> <icon||none> puts one in the rotation):")
     for _, d in ipairs(ns.Devices()) do
         local c, saved = ns.ColorOf(d.name), ns.DB().volumes[d.name]
         print(("  %d. %s%s%s%s"):format(d.index + 1, ns.Colored(d.name),
-            c and ("  " .. ns.Hex(c) .. c.label .. "|r") or "",
+            c and ("  " .. ns.IconLabel(c, 14)) or "",
             saved and ("  |cff888888" .. ns.Percent(saved) .. "|r") or "",
             d.index == ns.CurrentIndex() and "  |cff33ff99(in use)|r" or ""))
     end
@@ -44,21 +44,22 @@ local function Color(arg)
     for _, c in ipairs(ns.COLORS) do colors[#colors + 1] = c.key end
     key = key and key:lower()
     if not index or not key or (key ~= "none" and not ns.SetColor(Sound_GameSystem_GetOutputDriverNameByIndex(index), key)) then
-        Print("usage: /aflip color <number from /aflip list> " .. table.concat(colors, "||") .. "||none")
+        Print("usage: /aflip icon <number from /aflip list> " .. table.concat(colors, "||") .. "||none")
         return
     end
     local name = Sound_GameSystem_GetOutputDriverNameByIndex(index)
     if key == "none" then ns.SetColor(name, nil) end
-    Print(("%s: %s."):format(ns.Colored(name), ns.ColorOf(name) and ns.ColorOf(name).label or "no color, not a favorite"))
+    local c = ns.ColorOf(name)
+    Print(("%s: %s."):format(ns.Colored(name), c and (ns.IconLabel(c, 14) .. ", in the rotation") or "no icon, not in the rotation"))
 end
 
 local function Help()
     Print("commands (/aflip or /audioflip; /aflip alone opens the setup window):")
-    print("  /aflip settings  - the setup window: your outputs and their colors (also /aflip options, setup)")
-    print("  /aflip flip  - the next favorite (also right-click the bar button, or a key binding)")
-    print("  /aflip list  - every output, its color and saved volume")
+    print("  /aflip settings  - the setup window: your outputs and their icons (also /aflip options, setup)")
+    print("  /aflip flip  - the next output in the rotation (also right-click the bar button, or a key binding)")
+    print("  /aflip list  - every output, its icon and saved volume")
     print("  /aflip use <number or name>  - switch to an output")
-    print("  /aflip color <number> <color||none>  - give an output a color (a favorite) or take it away")
+    print("  /aflip icon <number> <icon||none>  - give an output an icon (puts it in the rotation) or take it away")
     print("  /aflip volume [0-100 || +N || -N]  - this output's volume; /aflip up || down  - 5% louder or quieter")
     print("  /aflip log off || basic || verbose  - chat logging; /aflip log shows it")
     print("  Key bindings: Esc > Options > Keybindings > AddOns > Audio Flip")
@@ -79,7 +80,7 @@ SlashCmdList.AUDIOFLIP = function(msg)
     elseif cmd == "use" then
         local index = FindDevice(arg)
         if index then ns.SwitchTo(index); Now() else Print("usage: /aflip use <number from /aflip list, or part of a name>") end
-    elseif cmd == "color" or cmd == "colour" then Color(arg)
+    elseif cmd == "icon" or cmd == "color" or cmd == "colour" then Color(arg)
     elseif cmd == "volume" or cmd == "vol" then Volume(arg)
     elseif cmd == "up" then ns.NudgeVolume(0.05); Now()
     elseif cmd == "down" then ns.NudgeVolume(-0.05); Now()
@@ -95,7 +96,7 @@ end
 
 -- Key bindings (Bindings.xml; the game loads it by itself, it isn't in the .toc).
 BINDING_HEADER_AUDIOFLIP = "Audio Flip"
-BINDING_NAME_AUDIOFLIP_FLIP = "Flip to the next favorite output"
+BINDING_NAME_AUDIOFLIP_FLIP = "Flip to the next output in the rotation"
 BINDING_NAME_AUDIOFLIP_VOLUP = "Volume up 5% (this output)"
 BINDING_NAME_AUDIOFLIP_VOLDOWN = "Volume down 5% (this output)"
 BINDING_NAME_AUDIOFLIP_SLIDER = "Show or hide the volume slider"

@@ -87,7 +87,7 @@ function ns.Flip()
         for _, d in ipairs(ns.Devices()) do list[#list + 1] = d.index end
         if not hinted then
             hinted = true
-            ns.Print("give two or more devices a color (Shift + right-click the bar button) to flip between just those.")
+            ns.Print("give two or more outputs an icon (Shift + right-click the bar button) to flip between just those.")
         end
     end
     if #list == 0 then return false end

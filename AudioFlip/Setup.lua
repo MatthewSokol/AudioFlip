@@ -19,7 +19,7 @@ end
 
 local function ColorText(name)
     local c = ns.ColorOf(name)
-    return c and (ns.Hex(c) .. c.label .. "|r") or "No color"
+    return c and ns.IconLabel(c, 14) or "No icon"
 end
 
 local function LogChoices(add)
@@ -78,7 +78,7 @@ local function Build()
     intro:SetPoint("TOPLEFT", 16, -56)
     intro:SetWidth(WIDTH - 32)
     intro:SetJustifyH("LEFT")
-    intro:SetText("Here are your outputs. Give a color to each one you use: those are your favorites. "
+    intro:SetText("Here are your outputs. Give an icon to each one you use: those are your rotation. "
         .. "Right-click the bar button to flip between them, Shift + right-click to pick any output.")
     local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", -4, -4)
@@ -120,7 +120,7 @@ table.insert(ns.onChange, ns.RefreshSetup)
 function ns.OpenSetup(auto)
     if not (UIDropDownMenu_Initialize and UIDropDownMenu_SetText) then
         if auto then return end
-        ns.Print("this client has no dropdown menus; /aflip help lists the commands that set colors.")
+        ns.Print("this client has no dropdown menus; /aflip help lists the commands that set icons.")
         return
     end
     if not frame then Build() end
