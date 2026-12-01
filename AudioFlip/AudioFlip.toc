@@ -19,3 +19,4 @@ Devices.lua
 Colors.lua
 Setup.lua
 Broker.lua
+Slash.lua

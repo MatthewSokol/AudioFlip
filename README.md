@@ -25,7 +25,14 @@ It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and ot
 
 ## Commands
 
-`/aflip` or `/audioflip`; `/aflip help` lists them.
+`/aflip` or `/audioflip` opens the setup window; `/aflip help` lists every command:
+
+- `/aflip flip`: the next favorite. `/aflip list`, `/aflip use <number>`: every output, and switch to one.
+- `/aflip color <number> <color|none>`: give an output a color, which makes it a favorite.
+- `/aflip volume 0-100`, `/aflip up`, `/aflip down`: this output's volume.
+- `/aflip log off|basic|verbose`: chat logging.
+
+Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, volume slider.
 
 ## License
 

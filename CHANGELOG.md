@@ -8,3 +8,4 @@
 - Each device keeps its own volume.
 - Give a device a color to make it a favorite: the bar shows the device in use in its color.
 - A setup window on first login: your outputs, a color for each favorite, and the chat log level. Shift + right-click > Setup opens it again.
+- Slash commands (`/aflip flip`, `list`, `use`, `color`, `volume`, `up`, `down`, `log`) and key bindings for flip, volume up and down, and the slider.

@@ -1,0 +1,14 @@
+<Bindings>
+    <Binding name="AUDIOFLIP_FLIP" header="AUDIOFLIP" category="ADDONS">
+        AudioFlip_Flip()
+    </Binding>
+    <Binding name="AUDIOFLIP_VOLUP" category="ADDONS">
+        AudioFlip_VolumeUp()
+    </Binding>
+    <Binding name="AUDIOFLIP_VOLDOWN" category="ADDONS">
+        AudioFlip_VolumeDown()
+    </Binding>
+    <Binding name="AUDIOFLIP_SLIDER" category="ADDONS">
+        AudioFlip_Slider()
+    </Binding>
+</Bindings>
