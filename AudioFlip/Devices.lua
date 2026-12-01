@@ -50,15 +50,21 @@ function ns.SwitchTo(index)
     return true
 end
 
--- Favorites: the devices right-click flips between, in the order ticked.
+-- Favorites: the devices right-click flips between, in the order first marked. A favorite always has a color
+-- (Colors.lua): marking one without a color gives it the first free one, and un-marking it frees its color.
 function ns.IsFavorite(name)
     for _, n in ipairs(ns.DB().favorites) do if n == name then return true end end
     return false
 end
 function ns.SetFavorite(name, on)
-    local favs = ns.DB().favorites
-    for i = #favs, 1, -1 do if favs[i] == name then table.remove(favs, i) end end
-    if on then favs[#favs + 1] = name end
+    local db = ns.DB()
+    if on then
+        if not ns.IsFavorite(name) then db.favorites[#db.favorites + 1] = name end
+        db.colors[name] = db.colors[name] or ns.FreeColor()
+    else
+        for i = #db.favorites, 1, -1 do if db.favorites[i] == name then table.remove(db.favorites, i) end end
+        db.colors[name] = nil
+    end
     ns.Changed()
 end
 -- The favorites plugged in right now, as driver indexes.
@@ -81,7 +87,7 @@ function ns.Flip()
         for _, d in ipairs(ns.Devices()) do list[#list + 1] = d.index end
         if not hinted then
             hinted = true
-            ns.Print("tick two or more favorites (Shift + right-click the bar button) to flip between just those.")
+            ns.Print("give two or more devices a color (Shift + right-click the bar button) to flip between just those.")
         end
     end
     if #list == 0 then return false end

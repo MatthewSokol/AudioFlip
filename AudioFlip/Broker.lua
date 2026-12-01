@@ -10,12 +10,14 @@ function ns.ShortName(name)
     return short
 end
 
-ns.ICON = [[Interface\AddOns\AudioFlip\Media\Icon]]
 local LDB = LibStub and LibStub("LibDataBroker-1.1", true)
 local obj
 
 local function Refresh()
-    if obj then obj.text = ns.ShortName(ns.CurrentName()) .. " " .. ns.Percent() end
+    if not obj then return end
+    local name = ns.CurrentName()
+    obj.text = ns.Colored(name, ns.ShortName(name)) .. " " .. ns.Percent()
+    obj.icon = ns.IconOf(name)
 end
 table.insert(ns.onChange, Refresh)
 
@@ -94,25 +96,26 @@ function ns.OpenDeviceMenu(anchor)
     menu = menu or CreateFrame("Frame", "AudioFlipMenu", UIParent, "UIDropDownMenuTemplate")
     UIDropDownMenu_Initialize(menu, function(_, level)
         local function Add(info) UIDropDownMenu_AddButton(info, level) end
+        if level == 2 then return ns.AddColorChoices(UIDROPDOWNMENU_MENU_VALUE, Add) end
         local head = UIDropDownMenu_CreateInfo()
         head.text, head.isTitle, head.notCheckable = "Output device", true, true
         Add(head)
         for _, d in ipairs(ns.Devices()) do
             local saved = ns.DB().volumes[d.name]
             local info = UIDropDownMenu_CreateInfo()
-            info.text = d.name .. (saved and ("  |cff888888" .. ns.Percent(saved) .. "|r") or "")
+            info.text = ns.Colored(d.name) .. (saved and ("  |cff888888" .. ns.Percent(saved) .. "|r") or "")
             info.checked = d.index == ns.CurrentIndex()
             info.func = function() ns.SwitchTo(d.index); CloseDropDownMenus() end
             Add(info)
         end
         local favHead = UIDropDownMenu_CreateInfo()
-        favHead.text, favHead.isTitle, favHead.notCheckable = "Favorites (right-click flips)", true, true
+        favHead.text, favHead.isTitle, favHead.notCheckable = "Colors (right-click flips between these)", true, true
         Add(favHead)
         for _, d in ipairs(ns.Devices()) do
+            local c = ns.ColorOf(d.name)
             local info = UIDropDownMenu_CreateInfo()
-            info.text, info.isNotRadio, info.keepShownOnClick = d.name, true, true
-            info.checked = ns.IsFavorite(d.name)
-            info.func = function(_, _, _, checked) ns.SetFavorite(d.name, checked) end
+            info.text = ns.Colored(d.name) .. "  |cff888888" .. (c and c.label or "no color") .. "|r"
+            info.notCheckable, info.hasArrow, info.value = true, true, d.name
             Add(info)
         end
     end, "MENU")
@@ -123,12 +126,13 @@ local function Tooltip(tt)
     tt:AddLine("Audio Flip")
     tt:AddDoubleLine("Device", ns.CurrentName(), 1, 1, 1, 1, 1, 1)
     tt:AddDoubleLine("Volume", ns.Percent(), 1, 1, 1, 1, 1, 1)
-    local favs = ns.DB().favorites
+    local favs = {}
+    for _, name in ipairs(ns.DB().favorites) do favs[#favs + 1] = ns.Colored(name, ns.ShortName(name)) end
     tt:AddDoubleLine("Favorites", #favs > 0 and table.concat(favs, ", ") or "none yet", 1, 1, 1, 0.7, 0.7, 0.7)
     tt:AddLine(" ")
     tt:AddLine("Left-click: volume slider", 0.6, 0.6, 0.6)
-    tt:AddLine("Right-click: next favorite", 0.6, 0.6, 0.6)
-    tt:AddLine("Shift + right-click: all devices and favorites", 0.6, 0.6, 0.6)
+    tt:AddLine("Right-click: next favorite (devices with a color)", 0.6, 0.6, 0.6)
+    tt:AddLine("Shift + right-click: all devices and their colors", 0.6, 0.6, 0.6)
 end
 
 table.insert(ns.onLoad, function()

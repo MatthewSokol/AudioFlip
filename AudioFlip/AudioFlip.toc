@@ -16,4 +16,5 @@ Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
 
 Core.lua
 Devices.lua
+Colors.lua
 Broker.lua

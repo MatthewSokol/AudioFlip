@@ -2,10 +2,12 @@
 -- lists after this one.
 local ADDON_NAME, ns = ...
 ns.ADDON_NAME = ADDON_NAME
+ns.ICON = [[Interface\AddOns\AudioFlip\Media\Icon]]
 
 ns.DEFAULTS = {
     volumes = {},   -- device name -> master volume (0..1) last used on it
-    favorites = {}, -- device names, in the order ticked: right-click flips through these
+    favorites = {}, -- device names, in the order marked: right-click flips through these
+    colors = {},    -- device name -> color key (Colors.lua): every favorite has one
 }
 
 function ns.Print(msg) print("|cff33ff99Audio Flip|r: " .. msg) end
