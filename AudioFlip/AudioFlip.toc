@@ -1,10 +1,13 @@
 ## Interface: 16001
 ## Title: Audio Flip
-## Notes: Flip the game's sound between your favorite outputs (speakers, headphones) from Titan Panel or any Broker bar, each with its own volume.
+## Notes: Switch the game's sound between speakers and headphones from Titan Panel or Bazooka, each device at its own volume.
 ## Author: MatthewSokol
 ## Version: @project-version@
 ## SavedVariables: AudioFlipDB
+## Category: Data Broker
+## IconTexture: Interface\AddOns\AudioFlip\Media\Icon
 ## X-Website: https://github.com/MatthewSokol/AudioFlip
+## X-Curse-Project-ID: 1845609
 ## X-License: MIT
 
 Libs\LibStub\LibStub.lua

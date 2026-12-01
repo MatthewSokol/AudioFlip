@@ -10,6 +10,7 @@ function ns.ShortName(name)
     return short
 end
 
+ns.ICON = [[Interface\AddOns\AudioFlip\Media\Icon]]
 local LDB = LibStub and LibStub("LibDataBroker-1.1", true)
 local obj
 
@@ -135,7 +136,7 @@ table.insert(ns.onLoad, function()
     obj = LDB:NewDataObject("Audio Flip", {
         type = "data source",
         label = "Audio Flip",
-        icon = "Interface\\Icons\\INV_Misc_Bell_01",
+        icon = ns.ICON,
         text = "",
         OnClick = function(frame, button)
             if button == "RightButton" then
