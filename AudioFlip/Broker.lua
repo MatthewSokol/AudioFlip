@@ -118,6 +118,10 @@ function ns.OpenDeviceMenu(anchor)
             info.notCheckable, info.hasArrow, info.value = true, true, d.name
             Add(info)
         end
+        local setup = UIDropDownMenu_CreateInfo()
+        setup.text, setup.notCheckable = "Setup...", true
+        setup.func = function() CloseDropDownMenus(); ns.OpenSetup() end
+        Add(setup)
     end, "MENU")
     ToggleDropDownMenu(1, nil, menu, anchor or "cursor", 0, 0)
 end
