@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Audio Flip
+## Notes: Flip the game's sound between your favorite outputs (speakers, headphones) from Titan Panel or any Broker bar, each with its own volume.
+## Author: MatthewSokol
+## Version: @project-version@
+## SavedVariables: AudioFlipDB
+## X-Website: https://github.com/MatthewSokol/AudioFlip
+## X-License: MIT
+
+Core.lua

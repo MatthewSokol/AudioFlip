@@ -1,0 +1,65 @@
+-- Audio Flip: shared namespace, saved settings and chat logging. The features live in the files the .toc
+-- lists after this one.
+local ADDON_NAME, ns = ...
+ns.ADDON_NAME = ADDON_NAME
+
+ns.DEFAULTS = {
+    volumes = {},   -- device name -> master volume (0..1) last used on it
+    favorites = {}, -- device names, in the order ticked: right-click flips through these
+}
+
+function ns.Print(msg) print("|cff33ff99Audio Flip|r: " .. msg) end
+
+-- Chat logging: off, basic or verbose (/aflip log, the settings dropdown). It limits logging only: replies to
+-- what you typed, warnings and errors always print through ns.Print. Off unless you choose otherwise, on every
+-- build; your choice is saved and never reset.
+local LOG_LEVEL = { off = 0, basic = 1, verbose = 2 }
+ns.LOG_NAMES = { "off", "basic", "verbose" }
+local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+function ns.Version() return (GetMeta and GetMeta(ADDON_NAME, "Version")) or "" end
+-- Only a clean release tag is a release: 1.2.0 or v1.2.0. Anything else (git describe output, a bare hash,
+-- candidate/..., dev, "", the unfilled @project-version@, or a -beta suffix) is a dev build.
+function ns.IsDevBuild(v)
+    v = v or ns.Version()
+    return v:match("^v?%d+%.%d+%.%d+$") == nil
+end
+function ns.ChatLevel()
+    local v = AudioFlipDB and AudioFlipDB.chatLog
+    if LOG_LEVEL[v] then return v end
+    return "off"
+end
+-- level: "off" | "basic" | "verbose". Returns false for an unknown level.
+function ns.SetChatLevel(level)
+    if not LOG_LEVEL[level] then return false end
+    AudioFlipDB.chatLog = level
+    return true
+end
+function ns.Log(level, msg)
+    if LOG_LEVEL[ns.ChatLevel()] >= LOG_LEVEL[level] then ns.Print(msg) end
+end
+
+function ns.DB() return AudioFlipDB end
+
+-- Fill in missing settings without touching the ones already saved.
+local function Merge(dst, src)
+    for k, v in pairs(src) do
+        if type(v) == "table" then
+            if type(dst[k]) ~= "table" then dst[k] = {} end
+            Merge(dst[k], v)
+        elseif dst[k] == nil then
+            dst[k] = v
+        end
+    end
+end
+
+ns.onLoad = {} -- functions other files add, run once the saved settings are loaded
+local loader = CreateFrame("Frame")
+loader:RegisterEvent("ADDON_LOADED")
+loader:SetScript("OnEvent", function(self, _, name)
+    if name ~= ADDON_NAME then return end
+    self:UnregisterEvent("ADDON_LOADED")
+    AudioFlipDB = AudioFlipDB or {}
+    Merge(AudioFlipDB, ns.DEFAULTS)
+    for _, fn in ipairs(ns.onLoad) do fn() end
+    ns.Log("basic", "loaded " .. ns.Version() .. ". Type /aflip help for commands.")
+end)
