@@ -5,7 +5,7 @@ ns.ADDON_NAME = ADDON_NAME
 ns.ICON = [[Interface\AddOns\AudioFlip\Media\Icon]]
 
 ns.DEFAULTS = {
-    volumes = {},   -- device name -> master volume (0..1) last used on it
+    volumes = {},   -- device name -> { master = 0.5, sfx = ..., off = { music = true } } (Devices.lua)
     favorites = {}, -- device names, in the order marked: right-click flips through these
     colors = {},    -- device name -> color key (Colors.lua): every favorite has one
 }

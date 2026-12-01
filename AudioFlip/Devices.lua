@@ -1,8 +1,8 @@
--- Sound output devices: switching, favorites and each device's own volume.
+-- Sound output devices: switching, favorites and each device's own channel volumes.
 -- Devices are remembered by name: the game's driver index shifts when a device is plugged in or out.
 local _, ns = ...
 
-local VOLUME, DRIVER = "Sound_MasterVolume", "Sound_OutputDriverIndex"
+local DRIVER = "Sound_OutputDriverIndex"
 
 ns.onChange = {} -- functions to run after the device or volume changes (the bar button, open windows)
 function ns.Changed() for _, fn in ipairs(ns.onChange) do fn() end end
@@ -21,30 +21,87 @@ function ns.IndexOf(name)
     for _, d in ipairs(ns.Devices()) do if d.name == name then return d.index end end
 end
 
--- Master volume, 0..1.
-function ns.GetVolume() return tonumber(GetCVar(VOLUME)) or 1 end
+-- The game's sound channels, each with a volume (0..1) and an on/off switch. Each device keeps its own.
+ns.CHANNELS = {
+    { key = "master",   label = "Master",   cvar = "Sound_MasterVolume",   enable = "Sound_EnableAllSound" },
+    { key = "sfx",      label = "Effects",  cvar = "Sound_SFXVolume",      enable = "Sound_EnableSFX" },
+    { key = "music",    label = "Music",    cvar = "Sound_MusicVolume",    enable = "Sound_EnableMusic" },
+    { key = "ambience", label = "Ambience", cvar = "Sound_AmbienceVolume", enable = "Sound_EnableAmbience" },
+    { key = "dialog",   label = "Dialog",   cvar = "Sound_DialogVolume",   enable = "Sound_EnableDialog" },
+}
+local CH = {}
+for _, c in ipairs(ns.CHANNELS) do CH[c.key] = c end
+function ns.Channel(key) return CH[(key or ""):lower()] end
+
+-- What a device has saved: { master = 0.5, music = 0.3, off = { music = true } }. Older builds saved a number:
+-- the master volume.
+function ns.Saved(name)
+    local v = ns.DB().volumes[name]
+    if type(v) == "number" then v = { master = v }; ns.DB().volumes[name] = v end
+    return v
+end
+local function Mine()
+    local name = ns.CurrentName()
+    local s = ns.Saved(name)
+    if not s then s = {}; ns.DB().volumes[name] = s end
+    return s
+end
+
+-- A channel's volume, 0..1 (master by default).
+function ns.GetVolume(key) return tonumber(GetCVar(CH[key or "master"].cvar)) or 1 end
 local function Clamp(v) return math.floor(math.max(0, math.min(1, v)) * 100 + 0.5) / 100 end
--- Sets the volume and saves it for the device in use.
-function ns.SetVolume(v)
+-- Sets a channel's volume (master by default) and saves it for the device in use.
+function ns.SetVolume(v, key)
+    key = key or "master"
     v = Clamp(v)
-    SetCVar(VOLUME, v)
-    ns.DB().volumes[ns.CurrentName()] = v
+    SetCVar(CH[key].cvar, v)
+    Mine()[key] = v
     ns.Changed()
 end
-function ns.NudgeVolume(delta) ns.SetVolume(ns.GetVolume() + delta) end
+function ns.NudgeVolume(delta, key) ns.SetVolume(ns.GetVolume(key) + delta, key) end
 function ns.Percent(v) return ("%d%%"):format(math.floor((v or ns.GetVolume()) * 100 + 0.5)) end
+-- A channel on or off (the game's own switches); saved for the device in use.
+function ns.IsOn(key) return GetCVar(CH[key].enable) ~= "0" end
+function ns.SetOn(key, on)
+    SetCVar(CH[key].enable, on and 1 or 0)
+    local s = Mine()
+    if not s.off then -- the first switch saved for this device: keep the others as they are now
+        s.off = {}
+        for _, c in ipairs(ns.CHANNELS) do if not ns.IsOn(c.key) then s.off[c.key] = true end end
+    end
+    s.off[key] = (not on) or nil
+    ns.Changed()
+end
 
--- Switch to the device at a driver index, keeping each device's volume: the volume now in use is saved for the
--- device we leave (whatever changed it: our slider or the game's own), and the new device's saved volume returns.
+-- Everything now in use is saved for the device we leave (whatever changed it: our sliders or the game's own),
+-- and the new device's saved channels return; a channel it never saved stays as it is.
+local function Capture(name)
+    local s = ns.Saved(name) or {}
+    s.off = {}
+    for _, c in ipairs(ns.CHANNELS) do
+        s[c.key] = ns.GetVolume(c.key)
+        if not ns.IsOn(c.key) then s.off[c.key] = true end
+    end
+    ns.DB().volumes[name] = s
+end
+local function Apply(name)
+    local s = ns.Saved(name)
+    if not s then return end
+    for _, c in ipairs(ns.CHANNELS) do
+        if s[c.key] then SetCVar(c.cvar, s[c.key]) end
+        if s.off then SetCVar(c.enable, s.off[c.key] and 0 or 1) end
+    end
+end
+
+-- Switch to the device at a driver index, keeping each device's channels.
 function ns.SwitchTo(index)
     local name = Sound_GameSystem_GetOutputDriverNameByIndex(index)
     if not name then return false end
     if index == ns.CurrentIndex() then return true end
-    local db = ns.DB()
-    db.volumes[ns.CurrentName()] = ns.GetVolume()
+    Capture(ns.CurrentName())
     SetCVar(DRIVER, index)
     Sound_GameSystem_RestartSoundSystem()
-    if db.volumes[name] then SetCVar(VOLUME, db.volumes[name]) end
+    Apply(name)
     ns.Log("basic", ("sound now on %s at %s."):format(name, ns.Percent()))
     ns.Changed()
     return true
