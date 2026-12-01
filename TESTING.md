@@ -1,0 +1,34 @@
+# Release testing checklist
+
+The standing next-release checklist. Each unit of work adds its own group under 2 when it starts, so this
+always holds everything the next release needs tested. Rows you can try during normal play are also queued
+in Mod Todo.
+
+**Waiting since the last release** (none yet: the first will be 1.0.0): **1 change, 15 rows**.
+
+**Build under test:** top of the stack `feature/slash-and-keys` (PRs #1 to #7), installed 2026-12-01.
+
+Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it). Untagged rows are yours.
+
+## 1 Automated checks
+
+- [x] 1.1 `pipeline.js loop` passes: brackets, TOC lists every file, smoke tests, installed copy matches. *auto executed · after every edit; auto validated*
+
+## 2 Changes
+
+### 2.1 Bar button, colors, setup window, commands (#1 to #7) [beta]
+
+- [ ] 2.1.1 After a full game restart, no Lua errors from Audio Flip at login (`/console scriptErrors 1`). *auto validated (BugGrabber)*
+- [ ] 2.1.2 About 3 seconds after the first login, the setup window opens: the Audio Flip icon, the intro, one row per output (the one in use marked), a color dropdown on each, Chat log, Done.
+- [ ] 2.1.3 In the setup window, give two outputs a color each: each row shows its name in that color, and the dropdown says whose a taken color is.
+- [ ] 2.1.4 Press Done, `/reload`: the window doesn't open again. `/aflip` and `/aflip settings` open it.
+- [ ] 2.1.5 Titan Panel shows an "Audio Flip" button (Titan's plugin menu > Data Broker, or it's already there): the icon, then the output in use in its color, then its volume.
+- [ ] 2.1.6 Right-click the button: the sound moves to your other colored output (you hear it switch), and the text and color follow. Right-click again: back.
+- [ ] 2.1.7 Left-click the button: a slider opens by the button. Drag it: the game gets louder or quieter and the bar's % follows. The mouse wheel on it moves 5%. Escape or a second left-click closes it.
+- [ ] 2.1.8 Set speakers to one volume and headphones to another with the slider, then right-click back and forth: each comes back at its own volume.
+- [ ] 2.1.9 Change the volume with the game's own Sound settings, flip away and back: the game-slider volume came back.
+- [ ] 2.1.10 Shift + right-click the button: a menu of every output in its color with its saved volume (pick one switches), a Colors section with a submenu per output, and Setup... at the bottom.
+- [ ] 2.1.11 Hover the button: the output, volume, favorites in their colors, and the three click hints.
+- [ ] 2.1.12 `/aflip list`, `/aflip use 2`, `/aflip flip`, `/aflip volume 40`, `/aflip up`, `/aflip color 2 blue` each do what `/aflip help` says.
+- [ ] 2.1.13 Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, slider each work.
+- [ ] 2.1.14 With Bazooka (if you use it): the same button shows there, and the three clicks work the same.
