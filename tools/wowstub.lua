@@ -31,6 +31,8 @@ local function stub(name)
         if fn then fn(t, a[1], true) end
         return
       end
+      if k == "SetChecked" then rawset(t, "__checked", a[1] and true or false); return end
+      if k == "GetChecked" then return rawget(t, "__checked") or false end
       if k == "IsShown" or k == "IsVisible" then return rawget(t, "__shown") or false end
       if k == "Show" then rawset(t, "__shown", true); return end
       if k == "Hide" then rawset(t, "__shown", false); return end
@@ -88,7 +90,9 @@ end
 
 -- Sound: DEVICES[1] is driver index 0 ("System Default" in game). CVars are strings, as in game.
 DEVICES = { "System Default", "Speakers (Test Audio)", "Headphones (Test USB)" }
-CVARS = { Sound_OutputDriverIndex = "0", Sound_MasterVolume = "1" }
+CVARS = { Sound_OutputDriverIndex = "0", Sound_MasterVolume = "1", Sound_SFXVolume = "1", Sound_MusicVolume = "0.4",
+  Sound_AmbienceVolume = "0.6", Sound_DialogVolume = "1", Sound_EnableAllSound = "1", Sound_EnableSFX = "1",
+  Sound_EnableMusic = "1", Sound_EnableAmbience = "1", Sound_EnableDialog = "1" }
 RESTARTS = 0
 function GetCVar(k) return CVARS[k] end
 function SetCVar(k, v) CVARS[k] = tostring(v) end

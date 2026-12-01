@@ -11,7 +11,8 @@ device keeps its own volume. For WoW Forever.
   Bazooka; Audio Flip is a Broker button, so it does.
 - Right-click flips between just the outputs in your rotation, not every device Windows knows about.
 - Each output has its own icon on the bar, so you see at a glance which one is on.
-- Each output comes back at the volume you last used on it, however you changed it.
+- Each output comes back with its own mix (master, effects, music, ambience, dialog, and which are on), however
+  you changed it.
 
 ## Setup
 
@@ -25,12 +26,12 @@ Ten icons: a speaker and headphones in each of silver, blue, purple, gold and re
 
 ## On the bar
 
-- **Left-click:** a volume slider for the output you're using (the mouse wheel works on it too). The volume is
-  saved for that output.
-- **Right-click:** flip to the next output in your rotation, at the volume you last used on it.
+- **Left-click:** a mixer for the output you're using: Master, Effects, Music, Ambience and Dialog, each with
+  a slider (the mouse wheel works on it too) and an on/off box. The whole mix is saved for that output.
+- **Right-click:** flip to the next output in your rotation, with the mix you last used on it.
 - **Shift + right-click:** a menu of every output: pick one, or change its icon. Setup... reopens the setup
   window.
-- **Hover:** the output, its volume and your rotation.
+- **Hover:** the output, every channel's volume and your rotation.
 
 It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.
 
@@ -41,10 +42,11 @@ It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and ot
 - `/aflip flip`: the next output in the rotation. `/aflip list`, `/aflip use <number>`: every output, and switch
   to one.
 - `/aflip icon <number> <icon|none>`: give an output an icon (puts it in the rotation), or take it away.
-- `/aflip volume 0-100`, `/aflip up`, `/aflip down`: this output's volume.
+- `/aflip volume` lists every channel; `/aflip volume [master|sfx|music|ambience|dialog] 0-100|on|off` sets one;
+  `/aflip up`, `/aflip down`: master 5%.
 - `/aflip log off|basic|verbose`: chat logging.
 
-Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, volume slider.
+Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, mixer.
 
 ## License
 

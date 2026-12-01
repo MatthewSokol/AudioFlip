@@ -4,7 +4,7 @@ The standing next-release checklist. Each unit of work adds its own group under 
 always holds everything the next release needs tested. Rows you can try during normal play are also queued
 in Mod Todo.
 
-**Waiting since the last release** (none yet: the first will be 1.0.0): **1 change, 15 rows**.
+**Waiting since the last release** (none yet: the first will be 1.0.0): **1 change, 16 rows**.
 
 **Build under test:** top of the stack `feature/slash-and-keys` (PRs #1 to #7), installed 2026-12-01.
 
@@ -24,11 +24,12 @@ Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it)
 - [ ] 2.1.4 Press Done, `/reload`: the window doesn't open again. `/aflip` and `/aflip settings` open it.
 - [ ] 2.1.5 Titan Panel shows an "Audio Flip" button (Titan's plugin menu > Data Broker, or it's already there): the icon, then the output in use with its icon, its name in that color, then its volume.
 - [ ] 2.1.6 Right-click the button: the sound moves to the other output in your rotation (you hear it switch), and the icon, text and color follow. Right-click again: back.
-- [ ] 2.1.7 Left-click the button: a slider opens by the button. Drag it: the game gets louder or quieter and the bar's % follows. The mouse wheel on it moves 5%. Escape or a second left-click closes it.
-- [ ] 2.1.8 Set speakers to one volume and headphones to another with the slider, then right-click back and forth: each comes back at its own volume.
+- [ ] 2.1.7 Left-click the button: the mixer opens by the button with five rows (Master, Effects, Music, Ambience, Dialog), each a box and a slider. Drag a slider: that channel gets louder or quieter (the bar % follows Master). The mouse wheel on a slider moves 5%. Untick a box: that channel goes silent. Escape or a second left-click closes it.
+- [ ] 2.1.8 Give speakers and headphones different mixes (e.g. music low on speakers, Dialog off on headphones), then right-click back and forth: each output comes back with its whole mix.
 - [ ] 2.1.9 Change the volume with the game's own Sound settings, flip away and back: the game-slider volume came back.
 - [ ] 2.1.10 Shift + right-click the button: a menu of every output in its color with its saved volume (pick one switches), a Rotation section with an icon submenu per output, and Setup... at the bottom.
 - [ ] 2.1.11 Hover the button: the output, volume, the rotation in its colors, and the three click hints.
 - [ ] 2.1.12 `/aflip list`, `/aflip use 2`, `/aflip flip`, `/aflip volume 40`, `/aflip up`, `/aflip icon 2 blue-speaker` each do what `/aflip help` says.
 - [ ] 2.1.13 Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, slider each work.
 - [ ] 2.1.14 With Bazooka (if you use it): the same button shows there, and the three clicks work the same.
+- [ ] 2.1.15 `/aflip volume` lists the five channels; `/aflip volume music 30` and `/aflip volume dialog off` change them.

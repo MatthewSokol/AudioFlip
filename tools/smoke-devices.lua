@@ -9,7 +9,7 @@ EXPECT("current device by name", ns.CurrentName() == SPK, ns.CurrentName())
 
 ns.SetVolume(0.8)
 EXPECT("volume set", CVARS.Sound_MasterVolume == "0.8", CVARS.Sound_MasterVolume)
-EXPECT("volume saved for the device in use", AudioFlipDB.volumes[SPK] == 0.8)
+EXPECT("volume saved for the device in use", AudioFlipDB.volumes[SPK].master == 0.8)
 ns.SetVolume(1.7)
 EXPECT("volume clamped to 100%", ns.GetVolume() == 1)
 ns.SetVolume(0.8)
@@ -24,7 +24,7 @@ EXPECT("speakers come back at 80%", ns.GetVolume() == 0.8, ns.GetVolume())
 CVARS.Sound_MasterVolume = "0.7" -- changed with the game's own slider
 ns.SwitchTo(2)
 EXPECT("headphones come back at 40%", ns.GetVolume() == 0.4, ns.GetVolume())
-EXPECT("game slider change kept for speakers", AudioFlipDB.volumes[SPK] == 0.7, AudioFlipDB.volumes[SPK])
+EXPECT("game slider change kept for speakers", AudioFlipDB.volumes[SPK].master == 0.7, AudioFlipDB.volumes[SPK].master)
 EXPECT("switching to the device in use does nothing", ns.SwitchTo(2) and RESTARTS == 3, RESTARTS)
 EXPECT("no such device", ns.SwitchTo(9) == false)
 
