@@ -114,7 +114,7 @@ C_AddOns = {
 }
 
 -- Globals AudioFlip checks for on purpose; reading them while they're nil is fine.
-local OPTIONAL = { LOGDD = true, ROW1DD = true, ROW2DD = true, AudioFlipDB = true, LibStub = true, LibDataBroker = true, Settings = true, AddonCompartmentFrame = true,
+local OPTIONAL = { BINDINGS_XML = true, LOGDD = true, ROW1DD = true, ROW2DD = true, AudioFlipDB = true, LibStub = true, LibDataBroker = true, Settings = true, AddonCompartmentFrame = true,
   UIDropDownMenu_Initialize = true, CloseDropDownMenus = true, ToggleDropDownMenu = true,
   UIDropDownMenu_CreateInfo = true, UIDropDownMenu_AddButton = true, BackdropTemplateMixin = true,
   UIDROPDOWNMENU_MENU_VALUE = true, UIDropDownMenu_SetWidth = true, UIDropDownMenu_SetText = true }
