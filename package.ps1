@@ -65,3 +65,6 @@ try {
 } finally { $zip.Dispose() }
 
 Write-Host "Built $zipPath ($($files.Count) files, version $tocVersion)"
+# git describe above leaves a non-zero exit code when there is no earlier release (the first one); the build
+# itself succeeded, so say so.
+exit 0
