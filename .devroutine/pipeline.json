@@ -9,7 +9,9 @@
   },
   "versionFiles": [],
   "stages": {
-    "setup": [],
+    "setup": [
+      "npm --prefix tools install --no-audit --no-fund --silent"
+    ],
     "check": [
       "node \"{skills}/wow-mod-dev/scripts/check-brackets.js\" AudioFlip"
     ],
