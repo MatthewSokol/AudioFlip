@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-02
+
 ### Fixed
 
 - **First upload:** 0.1.0's release build stopped before reaching CurseForge, so this is the first version there. It has everything in 0.1.0:
