@@ -21,5 +21,12 @@ project-id: 1845609
 ## Logo
 docs/logo.png
 
+## Screenshots
+- docs/screenshots/flip.png | Right-click the bar button: the sound flips between your outputs, and the icon and color follow.
+- docs/screenshots/setup.png | Drag an icon onto each output you use: those are your rotation.
+- docs/screenshots/mixer.png | Left-click: each output keeps its own Master, Effects, Music, Ambience and Dialog.
+- docs/screenshots/tooltip.png | Hover: the output in use, every channel, and your rotation.
+- docs/screenshots/menu.png | Shift + right-click: pick any output, or change its icon.
+
 ## Description
 README.md
