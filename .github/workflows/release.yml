@@ -39,7 +39,7 @@ jobs:
             git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
             v="${GITHUB_REF_NAME#v}"; echo "DRY=" >> "$GITHUB_ENV"
           else
-            v="$INPUT_VERSION"; [ -n "$v" ] || v=$(grep -m1 -oP '^## \[\K[0-9][^\]]*' CHANGELOG.md)
+            v="$INPUT_VERSION"; [ -n "$v" ] || v=$(grep -m1 -oP '^## \[\K[0-9][^\]]*' CHANGELOG.md || echo 0.0.0-dry)
             echo "DRY=--dry-run" >> "$GITHUB_ENV"
           fi
           echo "VERSION=$v" >> "$GITHUB_ENV"

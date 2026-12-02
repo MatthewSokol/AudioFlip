@@ -10,7 +10,8 @@ const files = fs.readdirSync(dir).filter((f) => /\.(lua|xml)$/i.test(f) && f !==
 for (const toc of tocs) {
   const listed = fs.readFileSync(path.join(dir, toc), "utf8").split(/\r?\n/)
     .map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
-  for (const f of listed) if (!fs.existsSync(path.join(dir, f))) { console.error(`${toc}: lists missing file ${f}`); bad++; }
+  // TOC paths use backslashes (Libs\X\X.lua); split them so the check works on Linux too.
+  for (const f of listed) if (!fs.existsSync(path.join(dir, ...f.split("\\")))) { console.error(`${toc}: lists missing file ${f}`); bad++; }
   for (const f of files) if (!listed.includes(f)) { console.error(`${toc}: does not list ${f}`); bad++; }
   if (!/^## Interface:\s*\d+/m.test(fs.readFileSync(path.join(dir, toc), "utf8"))) { console.error(`${toc}: no ## Interface line`); bad++; }
 }
