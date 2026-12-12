@@ -63,5 +63,7 @@ async function gameVersions() {
   const r = await fetch(`${API}/projects/${project}/upload-file`, { method: "POST", headers, body: form });
   const body = await r.text();
   if (!r.ok) fail(`upload: ${r.status} ${body.slice(0, 500)}`);
-  console.log(`Uploaded as ${releaseType}, file id ${JSON.parse(body).id}. CurseForge reviews it before players get it.`);
+  const fileId = JSON.parse(body).id;
+  console.log(`Uploaded as ${releaseType}, file id ${fileId}. CurseForge reviews it before players get it.`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `file_id=${fileId}\n`);
 })().catch((e) => fail(e.stack || String(e)));
