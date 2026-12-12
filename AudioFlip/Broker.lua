@@ -16,7 +16,7 @@ local obj
 local function Refresh()
     if not obj then return end
     local name = ns.CurrentName()
-    obj.text = ns.Colored(name, ns.ShortName(name)) .. " " .. ns.Percent()
+    obj.text = ns.DemoTag() .. ns.Colored(name, ns.ShortName(name)) .. " " .. ns.Percent()
     obj.icon = ns.IconOf(name)
 end
 table.insert(ns.onChange, Refresh)
@@ -33,7 +33,7 @@ function ns.OpenDeviceMenu(anchor)
         local function Add(info) UIDropDownMenu_AddButton(info, level) end
         if level == 2 then return ns.AddColorChoices(UIDROPDOWNMENU_MENU_VALUE, Add) end
         local head = UIDropDownMenu_CreateInfo()
-        head.text, head.isTitle, head.notCheckable = "Output device", true, true
+        head.text, head.isTitle, head.notCheckable = ns.DemoTag() .. "Output device", true, true
         Add(head)
         for _, d in ipairs(ns.Devices()) do
             local saved = ns.Saved(d.name)
@@ -62,7 +62,7 @@ function ns.OpenDeviceMenu(anchor)
 end
 
 local function Tooltip(tt)
-    tt:AddLine("Audio Flip")
+    tt:AddLine(ns.DemoTag() .. "Audio Flip")
     tt:AddDoubleLine("Device", ns.CurrentName(), 1, 1, 1, 1, 1, 1)
     for _, ch in ipairs(ns.CHANNELS) do
         local on = ns.IsOn(ch.key)

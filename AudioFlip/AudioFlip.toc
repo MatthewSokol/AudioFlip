@@ -21,3 +21,7 @@ Setup.lua
 Mixer.lua
 Broker.lua
 Slash.lua
+Demo.lua
+#@do-not-package@
+DemoShots.lua
+#@end-do-not-package@

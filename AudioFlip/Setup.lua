@@ -162,9 +162,8 @@ local function Build()
     icon:SetSize(32, 32)
     icon:SetPoint("TOPLEFT", 16, -16)
     icon:SetTexture(ns.ICON)
-    local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    title:SetPoint("LEFT", icon, "RIGHT", 8, 0)
-    title:SetText("Audio Flip")
+    frame.title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    frame.title:SetPoint("LEFT", icon, "RIGHT", 8, 0)
     local intro = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     intro:SetPoint("TOPLEFT", 16, -54)
     intro:SetWidth(WIDTH - 32)
@@ -193,6 +192,7 @@ end
 -- Lays out the bank (icons on an output dimmed), one row per output, then the chat log choice and Done.
 function ns.RefreshSetup()
     if not (frame and frame:IsShown()) then return end
+    frame.title:SetText(ns.DemoTag() .. "Audio Flip")
     local used = {}
     for _, k in pairs(ns.DB().colors) do used[k] = true end
     for i, c in ipairs(ns.COLORS) do bank[i].tex:SetAlpha(used[c.key] and 0.35 or 1) end

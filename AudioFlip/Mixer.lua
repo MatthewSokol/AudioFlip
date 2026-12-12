@@ -61,7 +61,7 @@ end
 local function Refresh()
     if not (panel and panel:IsShown()) then return end
     local name = ns.CurrentName()
-    title:SetText(ns.Colored(name, ns.ShortName(name)) .. "|cff888888: saved for this output|r")
+    title:SetText(ns.DemoTag() .. ns.Colored(name, ns.ShortName(name)) .. "|cff888888: saved for this output|r")
     updating = true
     for _, r in ipairs(rows) do
         local on = ns.IsOn(r.ch.key)

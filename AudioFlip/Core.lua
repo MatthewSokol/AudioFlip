@@ -43,6 +43,9 @@ end
 
 -- The saved settings, or the demo tour's in-memory copy while it runs (Demo.lua): the tour never writes yours.
 function ns.DB() return ns.demoDB or AudioFlipDB end
+-- "DEMO " in red, for every Audio Flip frame's title while the tour runs (hidden in the dev-only screenshot
+-- mode, DemoShots.lua).
+function ns.DemoTag() return (ns.demo and not ns.demoShots) and "|cffff4040DEMO|r " or "" end
 
 -- Fill in missing settings without touching the ones already saved.
 local function Merge(dst, src)
