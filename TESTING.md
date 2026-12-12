@@ -4,9 +4,9 @@ The standing next-release checklist. Each unit of work adds its own group under 
 always holds everything the next release needs tested. Rows you can try during normal play are also queued
 in Mod Todo.
 
-**Waiting since the last release** (none yet: the first will be 1.0.0): **1 change, 16 rows**.
+**Waiting since the last release** (1.0.0): **1 change, 4 rows** (2.2).
 
-**Build under test:** top of the stack `feature/slash-and-keys` (PRs #1 to #7), installed 2026-12-01.
+**Build under test:** top of the stack `docs/demo-whats-new` (PRs #20 to #23), installed 2026-12-12.
 
 Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it). Untagged rows are yours.
 
@@ -33,3 +33,10 @@ Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it)
 - [ ] 2.1.13 Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, slider each work.
 - [ ] 2.1.14 With Bazooka (if you use it): the same button shows there, and the three clicks work the same.
 - [ ] 2.1.15 `/aflip volume` lists the five channels; `/aflip volume music 30` and `/aflip volume dialog off` change them.
+
+### 2.2 Demo tour and What's new (#20 to #23) [beta]
+
+- [ ] 2.2.21.1 After a full game restart, `/aflip demo`: the tour panel opens beside the setup window (DEMO in both titles) with pretend outputs; Next through all 7 steps: the mixer, the flip to Demo Speakers (Music back on at 50%), the Shift + right-click menu, the bar button text says DEMO. [beta]
+- [ ] 2.2.21.2 During the tour, right-click the bar button, move a mixer slider, `/aflip volume 10`: your real sound never changes (no switch, no volume change). End tour: your own output, mix and settings are back. [beta]
+- [ ] 2.2.22.1 After the full restart onto this build, about 5 s after login: the What's new window (1.1.0: the demo tour and this window), Take the tour starts step 1/7; `/reload` doesn't show it again; `/aflip whatsnew` does. [beta]
+- [ ] 2.2.22.2 Fresh install (clean profile): the setup window opens with a Take the tour button, and no What's new window. *needs a clean install*

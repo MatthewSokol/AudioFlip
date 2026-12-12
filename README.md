@@ -18,6 +18,9 @@ each output keeps its own volume. For WoW Forever.
 
 ## Setup
 
+New here? Type `/aflip demo` for a two-minute tour of every feature, on pretend outputs: your real sound
+never changes.
+
 The first time you log in, Audio Flip shows a bank of icons and your outputs. Drag an icon onto each output you
 use (or click the icon, then the output): those are your rotation. Drag an icon to another output to move it,
 back onto the bank or right-click the output to take it out. Press Done, and you're set.
@@ -60,6 +63,7 @@ It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and ot
 - `/aflip icon <number> <icon|none>`: give an output an icon (puts it in the rotation), or take it away.
 - `/aflip volume` lists every channel; `/aflip volume [master|sfx|music|ambience|dialog] 0-100|on|off` sets one;
   `/aflip up`, `/aflip down`: master 5%.
+- `/aflip demo`: the tour (`next`, `back`, `off`). `/aflip whatsnew`: what's new in this version.
 - `/aflip log off|basic|verbose`: chat logging.
 
 Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, mixer.
