@@ -7,8 +7,6 @@ each output keeps its own volume. For WoW Forever.
 
 *Right-click the bar button: the sound flips between your outputs, and the icon and color follow.*
 
-> In beta: the first full release is on its way.
-
 ## What makes Audio Flip different
 
 - It lives on your bar. Good sound-device switchers already exist, but none of them sit on Titan Panel or
