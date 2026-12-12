@@ -4,19 +4,35 @@ local _, ns = ...
 
 local DRIVER = "Sound_OutputDriverIndex"
 
+-- Everything Audio Flip reads from or does to the game's sound goes through ns.src: the game's own (below), or the
+-- demo tour's pretend outputs (Demo.lua), which it swaps in so the tour never changes your real sound.
+-- The guard: while the demo runs, the game's source refuses every change, whatever calls it.
+local function Refused()
+    if ns.demo then ns.Print("Not in demo mode: your real sound settings stay as they are."); return true end
+end
+ns.gameSource = {
+    NumDrivers = function() return Sound_GameSystem_GetNumOutputDrivers() or 0 end,
+    DriverName = function(i) return Sound_GameSystem_GetOutputDriverNameByIndex(i) end,
+    Get = function(cvar) return GetCVar(cvar) end,
+    Set = function(cvar, v) if Refused() then return false end SetCVar(cvar, v); return true end,
+    Restart = function() if Refused() then return false end Sound_GameSystem_RestartSoundSystem(); return true end,
+}
+ns.src = ns.gameSource
+function ns.DriverName(i) return ns.src.DriverName(i) end
+
 ns.onChange = {} -- functions to run after the device or volume changes (the bar button, open windows)
 function ns.Changed() for _, fn in ipairs(ns.onChange) do fn() end end
 
 -- Every output device the game offers: { { index = 0, name = "System Default" }, ... }
 function ns.Devices()
     local list = {}
-    for i = 0, (Sound_GameSystem_GetNumOutputDrivers() or 0) - 1 do
-        list[#list + 1] = { index = i, name = Sound_GameSystem_GetOutputDriverNameByIndex(i) or ("Device " .. i) }
+    for i = 0, ns.src.NumDrivers() - 1 do
+        list[#list + 1] = { index = i, name = ns.DriverName(i) or ("Device " .. i) }
     end
     return list
 end
-function ns.CurrentIndex() return tonumber(GetCVar(DRIVER)) or 0 end
-function ns.CurrentName() return Sound_GameSystem_GetOutputDriverNameByIndex(ns.CurrentIndex()) or "?" end
+function ns.CurrentIndex() return tonumber(ns.src.Get(DRIVER)) or 0 end
+function ns.CurrentName() return ns.DriverName(ns.CurrentIndex()) or "?" end
 function ns.IndexOf(name)
     for _, d in ipairs(ns.Devices()) do if d.name == name then return d.index end end
 end
@@ -48,22 +64,22 @@ local function Mine()
 end
 
 -- A channel's volume, 0..1 (master by default).
-function ns.GetVolume(key) return tonumber(GetCVar(CH[key or "master"].cvar)) or 1 end
+function ns.GetVolume(key) return tonumber(ns.src.Get(CH[key or "master"].cvar)) or 1 end
 local function Clamp(v) return math.floor(math.max(0, math.min(1, v)) * 100 + 0.5) / 100 end
 -- Sets a channel's volume (master by default) and saves it for the device in use.
 function ns.SetVolume(v, key)
     key = key or "master"
     v = Clamp(v)
-    SetCVar(CH[key].cvar, v)
+    ns.src.Set(CH[key].cvar, v)
     Mine()[key] = v
     ns.Changed()
 end
 function ns.NudgeVolume(delta, key) ns.SetVolume(ns.GetVolume(key) + delta, key) end
 function ns.Percent(v) return ("%d%%"):format(math.floor((v or ns.GetVolume()) * 100 + 0.5)) end
 -- A channel on or off (the game's own switches); saved for the device in use.
-function ns.IsOn(key) return GetCVar(CH[key].enable) ~= "0" end
+function ns.IsOn(key) return ns.src.Get(CH[key].enable) ~= "0" end
 function ns.SetOn(key, on)
-    SetCVar(CH[key].enable, on and 1 or 0)
+    ns.src.Set(CH[key].enable, on and 1 or 0)
     local s = Mine()
     if not s.off then -- the first switch saved for this device: keep the others as they are now
         s.off = {}
@@ -88,19 +104,19 @@ local function Apply(name)
     local s = ns.Saved(name)
     if not s then return end
     for _, c in ipairs(ns.CHANNELS) do
-        if s[c.key] then SetCVar(c.cvar, s[c.key]) end
-        if s.off then SetCVar(c.enable, s.off[c.key] and 0 or 1) end
+        if s[c.key] then ns.src.Set(c.cvar, s[c.key]) end
+        if s.off then ns.src.Set(c.enable, s.off[c.key] and 0 or 1) end
     end
 end
 
 -- Switch to the device at a driver index, keeping each device's channels.
 function ns.SwitchTo(index)
-    local name = Sound_GameSystem_GetOutputDriverNameByIndex(index)
+    local name = ns.DriverName(index)
     if not name then return false end
     if index == ns.CurrentIndex() then return true end
     Capture(ns.CurrentName())
-    SetCVar(DRIVER, index)
-    Sound_GameSystem_RestartSoundSystem()
+    ns.src.Set(DRIVER, index)
+    ns.src.Restart()
     Apply(name)
     ns.Log("basic", ("sound now on %s at %s."):format(name, ns.Percent()))
     ns.Changed()

@@ -18,7 +18,7 @@ end
 -- "2" (as /aflip list numbers them) or part of a device's name -> driver index.
 local function FindDevice(word)
     local n = tonumber(word)
-    if n then return Sound_GameSystem_GetOutputDriverNameByIndex(n - 1) and n - 1 end
+    if n then return ns.DriverName(n - 1) and n - 1 end
     word = (word or ""):lower()
     if word == "" then return end
     for _, d in ipairs(ns.Devices()) do
@@ -58,11 +58,11 @@ local function Color(arg)
     local colors = {}
     for _, c in ipairs(ns.COLORS) do colors[#colors + 1] = c.key end
     key = key and key:lower()
-    if not index or not key or (key ~= "none" and not ns.SetColor(Sound_GameSystem_GetOutputDriverNameByIndex(index), key)) then
+    if not index or not key or (key ~= "none" and not ns.SetColor(ns.DriverName(index), key)) then
         Print("usage: /aflip icon <number from /aflip list> " .. table.concat(colors, "||") .. "||none")
         return
     end
-    local name = Sound_GameSystem_GetOutputDriverNameByIndex(index)
+    local name = ns.DriverName(index)
     if key == "none" then ns.SetColor(name, nil) end
     local c = ns.ColorOf(name)
     Print(("%s: %s."):format(ns.Colored(name), c and (ns.IconLabel(c, 14) .. ", in the rotation") or "no icon, not in the rotation"))

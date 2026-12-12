@@ -26,21 +26,23 @@ function ns.IsDevBuild(v)
     return v:match("^v?%d+%.%d+%.%d+$") == nil
 end
 function ns.ChatLevel()
-    local v = AudioFlipDB and AudioFlipDB.chatLog
+    local db = ns.DB()
+    local v = db and db.chatLog
     if LOG_LEVEL[v] then return v end
     return "off"
 end
 -- level: "off" | "basic" | "verbose". Returns false for an unknown level.
 function ns.SetChatLevel(level)
     if not LOG_LEVEL[level] then return false end
-    AudioFlipDB.chatLog = level
+    ns.DB().chatLog = level
     return true
 end
 function ns.Log(level, msg)
     if LOG_LEVEL[ns.ChatLevel()] >= LOG_LEVEL[level] then ns.Print(msg) end
 end
 
-function ns.DB() return AudioFlipDB end
+-- The saved settings, or the demo tour's in-memory copy while it runs (Demo.lua): the tour never writes yours.
+function ns.DB() return ns.demoDB or AudioFlipDB end
 
 -- Fill in missing settings without touching the ones already saved.
 local function Merge(dst, src)
