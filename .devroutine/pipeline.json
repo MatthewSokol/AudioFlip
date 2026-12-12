@@ -17,7 +17,8 @@
     ],
     "test": [
       "node tools/check-toc.js AudioFlip",
-      "node tools/harness.js"
+      "node tools/harness.js",
+      "node tools/check-whatsnew.js"
     ],
     "tryout": [
       "node \"{skills}/wow-mod-dev/scripts/install.js\" --flavor _forever_ AudioFlip"
@@ -28,7 +29,8 @@
     "changeTests": [
       "node \"{skills}/wow-mod-dev/scripts/check-brackets.js\" AudioFlip",
       "node tools/check-toc.js AudioFlip",
-      "node tools/harness.js"
+      "node tools/harness.js",
+      "node tools/check-whatsnew.js"
     ],
     "package": [
       "powershell -NoProfile -ExecutionPolicy Bypass -File package.ps1 -Version {version}"

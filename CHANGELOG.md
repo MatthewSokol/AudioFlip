@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- **A demo tour:** `/aflip demo` shows every feature in two minutes, in the real setup window, mixer, menu and bar button, on pretend outputs. A small panel steps you through (Back, Next, End tour); every Audio Flip frame says DEMO while it runs, your real sound never changes, and nothing is saved.
+- **What's new after each update:** a small window with the highlights of each version since the one you last saw, and a Take the tour button. `/aflip whatsnew` shows it again. On a fresh install the setup window welcomes you, now with its own Take the tour button.
+
 ## [1.0.0] - 2026-12-12
 
 ### Changed

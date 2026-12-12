@@ -19,3 +19,4 @@ jobs:
       - run: node tools/check-toc.js AudioFlip
       - name: Smoke tests (every tools/smoke-*.lua)
         run: node tools/harness.js tools/smoke-*.lua
+      - run: node tools/check-whatsnew.js

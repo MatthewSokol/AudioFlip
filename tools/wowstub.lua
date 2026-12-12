@@ -3,7 +3,8 @@
 
 -- Only events that exist on Forever: registering an unknown event throws in game and stops the file loading,
 -- so the stub does the same.
-KNOWN_EVENTS = { ADDON_LOADED = true, PLAYER_LOGIN = true, PLAYER_LOGOUT = true }
+KNOWN_EVENTS = { ADDON_LOADED = true, PLAYER_LOGIN = true, PLAYER_LOGOUT = true, PLAYER_ENTERING_WORLD = true,
+  PLAYER_REGEN_ENABLED = true }
 
 -- Everything printed is kept in CHAT (one entry per print) as well as shown.
 CHAT = {}
@@ -35,7 +36,13 @@ local function stub(name)
       if k == "GetChecked" then return rawget(t, "__checked") or false end
       if k == "IsShown" or k == "IsVisible" then return rawget(t, "__shown") or false end
       if k == "Show" then rawset(t, "__shown", true); return end
-      if k == "Hide" then rawset(t, "__shown", false); return end
+      if k == "Hide" then
+        local was = rawget(t, "__shown")
+        rawset(t, "__shown", false)
+        local fn = rawget(t, "__s_OnHide")
+        if was and fn then fn(t) end -- as in game: OnHide runs when a shown frame hides
+        return
+      end
       if k == "GetName" then return name end
       if k == "SetScript" then rawset(t, "__s_" .. a[1], a[2]); return end
       if k == "GetScript" then return rawget(t, "__s_" .. a[1]) end

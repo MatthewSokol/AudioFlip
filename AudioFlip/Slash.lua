@@ -80,6 +80,7 @@ local function Help()
     print("  /aflip up || down  - master 5% louder or quieter")
     print("  /aflip log off || basic || verbose  - chat logging; /aflip log shows it")
     print("  /aflip demo  - a two-minute tour of every feature, on pretend outputs (next, back, off)")
+    print("  /aflip whatsnew  - what's new in this version")
     print("  Key bindings: Esc > Options > Keybindings > AddOns > Audio Flip")
 end
 
@@ -103,6 +104,7 @@ SlashCmdList.AUDIOFLIP = function(msg)
     elseif cmd == "up" then ns.NudgeVolume(0.05); Now()
     elseif cmd == "down" then ns.NudgeVolume(-0.05); Now()
     elseif cmd == "demo" or cmd == "tour" then ns.DemoCommand(arg)
+    elseif cmd == "whatsnew" or cmd == "news" then ns.WhatsNewCommand()
     elseif cmd == "log" then
         local level = arg:lower()
         if level ~= "" and not ns.SetChatLevel(level) then Print("usage: /aflip log off || basic || verbose"); return end

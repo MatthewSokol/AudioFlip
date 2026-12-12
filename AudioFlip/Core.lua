@@ -65,6 +65,7 @@ loader:RegisterEvent("ADDON_LOADED")
 loader:SetScript("OnEvent", function(self, _, name)
     if name ~= ADDON_NAME then return end
     self:UnregisterEvent("ADDON_LOADED")
+    ns.freshInstall = AudioFlipDB == nil -- WhatsNew.lua: the setup window welcomes a fresh install
     AudioFlipDB = AudioFlipDB or {}
     Merge(AudioFlipDB, ns.DEFAULTS)
     for _, fn in ipairs(ns.onLoad) do fn() end

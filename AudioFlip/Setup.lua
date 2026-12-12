@@ -152,7 +152,12 @@ local function Build()
     frame:RegisterForDrag("LeftButton")
     frame:SetScript("OnDragStart", frame.StartMoving)
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
-    frame:SetScript("OnHide", DropCarry)
+    frame:SetScript("OnHide", function()
+        DropCarry()
+        local after = ns.afterSetup -- What's new waits for this window (WhatsNew.lua)
+        ns.afterSetup = nil
+        if after then C_Timer.After(1, after) end
+    end)
     if frame.SetBackdrop then
         frame:SetBackdrop({ bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
             edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border", tile = true, tileSize = 32, edgeSize = 32,
@@ -185,6 +190,11 @@ local function Build()
     frame.done:SetSize(90, 24)
     frame.done:SetText("Done")
     frame.done:SetScript("OnClick", function() ns.DB().setupDone = true; frame:Hide() end)
+    -- the welcome on a fresh install: the setup window opens by itself, with the tour one click away
+    frame.tour = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
+    frame.tour:SetSize(110, 24)
+    frame.tour:SetText("Take the tour")
+    frame.tour:SetScript("OnClick", function() frame:Hide(); ns.DemoStart() end)
     tinsert(UISpecialFrames, "AudioFlipSetup")
     frame:Hide()
 end
@@ -217,6 +227,9 @@ function ns.RefreshSetup()
     UIDropDownMenu_SetText(logDD, ns.ChatLevel():sub(1, 1):upper() .. ns.ChatLevel():sub(2))
     frame.done:ClearAllPoints()
     frame.done:SetPoint("TOPRIGHT", -16, bottom - 4)
+    frame.tour:ClearAllPoints()
+    frame.tour:SetPoint("RIGHT", frame.done, "LEFT", -6, 0)
+    frame.tour:SetShown(not ns.demo)
     frame:SetSize(WIDTH, -bottom + 48)
 end
 table.insert(ns.onChange, ns.RefreshSetup)
