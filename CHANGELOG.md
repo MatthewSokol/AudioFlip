@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-12
+
 ### Changed
 - First full release. The same features as the 0.1.1 Beta: each output keeps its own mix, one of ten icons puts an output in your rotation, the setup window, the Titan Panel and Bazooka bar button, slash commands and key bindings.
 
