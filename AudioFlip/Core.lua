@@ -43,6 +43,16 @@ end
 
 -- The saved settings, or the demo tour's in-memory copy while it runs (Demo.lua): the tour never writes yours.
 function ns.DB() return ns.demoDB or AudioFlipDB end
+
+-- The mixer's and the tour panel's look: a tooltip border around a solid dark background. The tooltip texture is
+-- see-through, so other addons' text showed behind the sliders; a plain white texture tinted dark doesn't.
+function ns.PanelBackdrop(f)
+    if not f.SetBackdrop then return end
+    f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = false, edgeSize = 16,
+        insets = { left = 4, right = 4, top = 4, bottom = 4 } })
+    f:SetBackdropColor(0.04, 0.04, 0.06, 0.96)
+end
 -- "DEMO " in red, for every Audio Flip frame's title while the tour runs (hidden in the dev-only screenshot
 -- mode, DemoShots.lua).
 function ns.DemoTag() return (ns.demo and not ns.demoShots) and "|cffff4040DEMO|r " or "" end

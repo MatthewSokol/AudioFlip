@@ -100,12 +100,7 @@ local function Panel()
     p:RegisterForDrag("LeftButton")
     p:SetScript("OnDragStart", p.StartMoving)
     p:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); self.moved = true end)
-    if p.SetBackdrop then
-        p:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
-            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 16, edgeSize = 16,
-            insets = { left = 4, right = 4, top = 4, bottom = 4 } })
-        p:SetBackdropColor(0, 0, 0, 0.9)
-    end
+    ns.PanelBackdrop(p)
     p.title = p:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     p.title:SetPoint("TOPLEFT", 12, -10)
     p.count = p:CreateFontString(nil, "OVERLAY", "GameFontDisable")

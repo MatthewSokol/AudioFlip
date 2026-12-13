@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **What's new title:** on test builds it named the last release instead of the version whose highlights it shows.
+- **Mixer and tour panel:** a solid background, so other addons' text no longer shows through behind the sliders.
+
 ### Added
 
 - **A demo tour:** `/aflip demo` shows every feature in two minutes, in the real setup window, mixer, menu and bar button, on pretend outputs. A small panel steps you through (Back, Next, End tour); every Audio Flip frame says DEMO while it runs, your real sound never changes, and nothing is saved.

@@ -45,12 +45,7 @@ local function Build()
     panel:SetFrameStrata("DIALOG")
     panel:SetClampedToScreen(true)
     panel:EnableMouse(true)
-    if panel.SetBackdrop then
-        panel:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
-            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 16, edgeSize = 16,
-            insets = { left = 4, right = 4, top = 4, bottom = 4 } })
-        panel:SetBackdropColor(0, 0, 0, 0.9)
-    end
+    ns.PanelBackdrop(panel)
     title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     title:SetPoint("TOP", 0, -10)
     for i, ch in ipairs(ns.CHANNELS) do Row(i, ch) end
