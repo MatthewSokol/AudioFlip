@@ -4,8 +4,6 @@
 Switch the game's sound output between speakers and headphones from a button on Titan Panel or Bazooka, and
 each output keeps its own volume. For WoW Forever.
 
-*Right-click the bar button: the sound flips between your outputs, and the icon and color follow.*
-
 ## What makes Audio Flip different
 
 - It lives on your bar. Good sound-device switchers already exist, but none of them sit on Titan Panel or
@@ -20,13 +18,9 @@ each output keeps its own volume. For WoW Forever.
 New here? Type `/aflip demo` for a two-minute tour of every feature, on pretend outputs: your real sound
 never changes.
 
-*The tour steps through the real windows on pretend outputs, marked DEMO; nothing is saved.*
-
 The first time you log in, Audio Flip shows a bank of icons and your outputs. Drag an icon onto each output you
 use (or click the icon, then the output): those are your rotation. Drag an icon to another output to move it,
 back onto the bank or right-click the output to take it out. Press Done, and you're set.
-
-*Drag an icon onto each output you use: those are your rotation.*
 
 Ten icons: a speaker and headphones in each of silver, blue, purple, gold and red.
 
@@ -39,15 +33,7 @@ Ten icons: a speaker and headphones in each of silver, blue, purple, gold and re
   window.
 - **Hover:** the output, every channel's volume and your rotation.
 
-*Left-click: each output keeps its own Master, Effects, Music, Ambience and Dialog.*
-
-*Hover: the output in use, every channel, and your rotation.*
-
-*Shift + right-click: pick any output, or change its icon.*
-
 It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.
-
-*After each update: what's new, with a Take the tour button.*
 
 ## Commands
 

@@ -11,7 +11,7 @@ let md = fs.readFileSync(path.join(root, "README.md"), "utf8").replace(/\r\n/g, 
 md = md.replace(/^# .*\n+/, "");                                   // the page title
 md = md.replace(/^<img\b[^>]*>\n*/gm, "");                           // the logo (CurseForge shows it as the avatar)
 md = md.replace(/\n## Screenshots\n[\s\S]*?(?=\n## |$)/, "\n");     // the Images tab has them
-md = md.replace(/^!\[[^\]]*\]\([^)]*\)\n(\*[^\n]*\*\n)?/gm, "");    // any other image, with its caption line
+md = md.replace(/^!\[[^\]]*\]\([^)]*\)\n(\n?\*[^\n]*\*\n)?/gm, ""); // any other image, with its caption (a blank line may sit between)
 md = md.replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g, "$1");          // repo-relative and in-page links
 md = md.replace(/\n{3,}/g, "\n\n").trim() + "\n";
 
