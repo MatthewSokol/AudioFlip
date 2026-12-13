@@ -20,6 +20,8 @@ each output keeps its own volume. For WoW Forever.
 New here? Type `/aflip demo` for a two-minute tour of every feature, on pretend outputs: your real sound
 never changes.
 
+*The tour steps through the real windows on pretend outputs, marked DEMO; nothing is saved.*
+
 The first time you log in, Audio Flip shows a bank of icons and your outputs. Drag an icon onto each output you
 use (or click the icon, then the output): those are your rotation. Drag an icon to another output to move it,
 back onto the bank or right-click the output to take it out. Press Done, and you're set.
@@ -44,6 +46,8 @@ Ten icons: a speaker and headphones in each of silver, blue, purple, gold and re
 *Shift + right-click: pick any output, or change its icon.*
 
 It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.
+
+*After each update: what's new, with a Take the tour button.*
 
 ## Commands
 
