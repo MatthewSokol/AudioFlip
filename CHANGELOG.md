@@ -4,7 +4,6 @@
 
 ### Fixed
 
-- **What's new title:** on test builds it named the last release instead of the version whose highlights it shows.
 - **Mixer and tour panel:** a solid background, so other addons' text no longer shows through behind the sliders.
 
 ### Added
