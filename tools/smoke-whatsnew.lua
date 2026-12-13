@@ -48,3 +48,13 @@ SAY("whatsnew")
 EXPECT("whatsnew shown again", AudioFlipWhatsNew:IsShown())
 ns.demo = true; ns.WhatsNewSeen(); ns.demo = nil
 EXPECT("the tour writes nothing", AudioFlipDB.lastSeenVersion == "1.0.0")
+
+-- A dev build (git describe from the 1.0.0 tag) showing the coming 1.1.0 highlights: the title says 1.1.0.
+STUB_VERSION = "v1.0.0-6-gc17101c"
+local dev = ns.WhatsNewSince("1.0.0")
+EXPECT("dev build: title is the newest shown", ns.WhatsNewTitleVersion(dev) == "1.1.0", ns.WhatsNewTitleVersion(dev))
+SAY("whatsnew")
+EXPECT("dev build: window title says 1.1.0", (AudioFlipWhatsNew.title:GetText() or ""):find("1.1.0", 1, true), AudioFlipWhatsNew.title:GetText())
+-- A fix-only patch after it (no entry of its own) keeps its own number.
+STUB_VERSION = "1.1.1"
+EXPECT("release 1.1.1 showing 1.1.0 lines: title 1.1.1", ns.WhatsNewTitleVersion(ns.WhatsNewSince("1.0.0")) == "1.1.1")

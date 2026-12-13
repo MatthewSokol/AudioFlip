@@ -125,10 +125,18 @@ local function Build()
     return f
 end
 
+-- The title's version: the running X.Y.Z, or the newest entry shown when that's newer. A dev build's X.Y.Z is
+-- the last tag (1.0.0) while it shows the coming version's highlights (1.1.0); the title must match them.
+function ns.WhatsNewTitleVersion(list)
+    local version = ns.Version():match("%d+%.%d+%.%d+") or ns.Version()
+    local newest = list and list[1] and list[1].v
+    if newest and ns.CompareVersions(newest, version) > 0 then version = newest end
+    return version
+end
+
 function ns.ShowWhatsNew(list)
     frame = frame or Build()
-    local version = ns.Version():match("%d+%.%d+%.%d+") or ns.Version()
-    frame.title:SetText("What's new in Audio Flip " .. version)
+    frame.title:SetText("What's new in Audio Flip " .. ns.WhatsNewTitleVersion(list))
     shownNewest = list[1] and list[1].v
     frame.text:SetText(ns.WhatsNewText(list))
     frame:SetHeight(math.max(160, (frame.text:GetStringHeight() or 0) + 110))
