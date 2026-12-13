@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- **Bar tooltip:** it now updates while open, so a right-click flip no longer leaves it showing the output you just left.
 - **Mixer and tour panel:** a solid background, so other addons' text no longer shows through behind the sliders.
 
 ### Added

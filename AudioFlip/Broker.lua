@@ -78,6 +78,18 @@ local function Tooltip(tt)
     tt:AddLine("Shift + right-click: all outputs and their icons", 0.6, 0.6, 0.6)
 end
 
+-- The bar addon asks for the tooltip once, when it shows it. A flip or a volume change while it's open (a right-click
+-- on the button under the mouse, a key binding) refills it, so it never shows the output you just left.
+local shownTip, shownOwner
+local function RefreshTooltip()
+    if not (shownTip and shownTip:IsShown()) then return end
+    if shownTip.GetOwner and shownTip:GetOwner() ~= shownOwner then shownTip = nil; return end -- someone else's now
+    shownTip:ClearLines()
+    Tooltip(shownTip)
+    shownTip:Show()
+end
+table.insert(ns.onChange, RefreshTooltip)
+
 table.insert(ns.onLoad, function()
     if not LDB then ns.Print("LibDataBroker is missing: the bar button is off. /aflip help lists the commands."); return end
     obj = LDB:NewDataObject("Audio Flip", {
@@ -92,7 +104,10 @@ table.insert(ns.onLoad, function()
                 ns.ToggleVolume(frame)
             end
         end,
-        OnTooltipShow = function(tt) Refresh(); Tooltip(tt) end,
+        OnTooltipShow = function(tt)
+            Refresh(); Tooltip(tt)
+            shownTip, shownOwner = tt, tt.GetOwner and tt:GetOwner()
+        end,
     })
     ns.broker = obj
     Refresh()

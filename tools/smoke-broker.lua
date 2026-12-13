@@ -76,3 +76,19 @@ CALL("tooltip", obj.OnTooltipShow, tt)
 EXPECT("tooltip names the device", lines[2] == "Device: " .. DEVICES[2], lines[2])
 EXPECT("tooltip lists favorites in color", lines[8] == "Rotation: " .. ns.Colored(DEVICES[2], "Speakers"), lines[8])
 EXPECT("tooltip has every channel", lines[3] == "Master: 35%" and lines[5]:find("^Music: ") ~= nil, lines[3])
+
+-- A flip while the tooltip is open refills it (the bar addon asks for it only once, when it shows it).
+local owner = CreateFrame("Button", "TestTipOwner")
+local live = {}
+local tip = { shown = true, AddLine = function(_, t) live[#live + 1] = t end,
+  AddDoubleLine = function(_, a, b) live[#live + 1] = a .. ": " .. b end,
+  ClearLines = function() live = {} end, Show = function(self) self.shown = true end,
+  IsShown = function(self) return self.shown end, GetOwner = function() return owner end }
+CALL("tooltip shown", obj.OnTooltipShow, tip)
+local before = live[2]
+ns.Flip()
+EXPECT("open tooltip refilled after a flip", live[2] ~= before and live[2] == "Device: " .. ns.CurrentName(), live[2])
+tip.shown = false
+local hidden = live[2]
+ns.Flip()
+EXPECT("a hidden tooltip is left alone", live[2] == hidden)
