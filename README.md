@@ -3,7 +3,7 @@
 Switch the game's sound output between speakers and headphones from a button on Titan Panel or Bazooka, and
 each output keeps its own volume. For WoW Forever.
 
-![The bar button on headphones, then on speakers](docs/screenshots/flip.png)
+![Right-click flips the bar button between speakers and headphones](docs/screenshots/flip.gif)
 
 *Right-click the bar button: the sound flips between your outputs, and the icon and color follow.*
 

@@ -22,6 +22,7 @@ project-id: 1845609
 docs/logo.png
 
 ## Screenshots
+- docs/screenshots/flip.gif | Right-click the bar button with its tooltip open: the sound flips, and the button and tooltip follow.
 - docs/screenshots/flip.png | Right-click the bar button: the sound flips between your outputs, and the icon and color follow.
 - docs/screenshots/setup.png | Drag an icon onto each output you use: those are your rotation.
 - docs/screenshots/mixer.png | Left-click: each output keeps its own Master, Effects, Music, Ambience and Dialog.
