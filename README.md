@@ -23,7 +23,7 @@ never changes.
 
 ![The demo tour beside the mixer](docs/screenshots/demo.png)
 
-*The tour steps through the real windows on pretend outputs, marked DEMO; nothing is saved.*
+*The tour steps through the real windows on pretend outputs; nothing is saved.*
 
 The first time you log in, Audio Flip shows a bank of icons and your outputs. Drag an icon onto each output you
 use (or click the icon, then the output): those are your rotation. Drag an icon to another output to move it,
