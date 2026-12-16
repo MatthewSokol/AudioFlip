@@ -10,4 +10,6 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 ## Later
 
+- [ ] **Feature status section:** a Released / In Beta / In development section in the README (wow-mod-seo lint suggests it; run feature-status.js --write). (lint; none)
+
 ## Done
