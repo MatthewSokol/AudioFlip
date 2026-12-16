@@ -36,6 +36,7 @@ local function stub(name)
       if k == "GetChecked" then return rawget(t, "__checked") or false end
       if k == "IsShown" or k == "IsVisible" then return rawget(t, "__shown") or false end
       if k == "Show" then rawset(t, "__shown", true); return end
+      if k == "SetShown" then rawset(t, "__shown", a[1] and true or false); return end
       if k == "Hide" then
         local was = rawget(t, "__shown")
         rawset(t, "__shown", false)
