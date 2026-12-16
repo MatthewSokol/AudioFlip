@@ -158,11 +158,7 @@ local function Build()
         ns.afterSetup = nil
         if after then C_Timer.After(1, after) end
     end)
-    if frame.SetBackdrop then
-        frame:SetBackdrop({ bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-            edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border", tile = true, tileSize = 32, edgeSize = 32,
-            insets = { left = 11, right = 12, top = 12, bottom = 11 } })
-    end
+    ns.DialogBackdrop(frame)
     local icon = frame:CreateTexture(nil, "ARTWORK")
     icon:SetSize(32, 32)
     icon:SetPoint("TOPLEFT", 16, -16)
@@ -229,7 +225,7 @@ function ns.RefreshSetup()
     frame.done:SetPoint("TOPRIGHT", -16, bottom - 4)
     frame.tour:ClearAllPoints()
     frame.tour:SetPoint("RIGHT", frame.done, "LEFT", -6, 0)
-    frame.tour:SetShown(not ns.demo)
+    frame.tour:SetShown(not ns.demo or ns.demoShots) -- shown in screenshot mode: the window as players see it
     frame:SetSize(WIDTH, -bottom + 48)
 end
 table.insert(ns.onChange, ns.RefreshSetup)

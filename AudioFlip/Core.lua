@@ -53,6 +53,16 @@ function ns.PanelBackdrop(f)
         insets = { left = 4, right = 4, top = 4, bottom = 4 } })
     f:SetBackdropColor(0.04, 0.04, 0.06, 0.96)
 end
+
+-- The setup and What's new windows: the game's dialog border around a solid background (the dialog texture is
+-- see-through, so the HUD showed behind them).
+function ns.DialogBackdrop(f)
+    if not f.SetBackdrop then return end
+    f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border", tile = false, edgeSize = 32,
+        insets = { left = 11, right = 12, top = 12, bottom = 11 } })
+    f:SetBackdropColor(0.06, 0.06, 0.08, 0.97)
+end
 -- "DEMO " in red, for every Audio Flip frame's title while the tour runs (hidden in the dev-only screenshot
 -- mode, DemoShots.lua).
 function ns.DemoTag() return (ns.demo and not ns.demoShots) and "|cffff4040DEMO|r " or "" end

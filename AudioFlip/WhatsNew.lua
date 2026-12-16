@@ -93,11 +93,7 @@ local function Build()
     f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", f.StartMoving)
     f:SetScript("OnDragStop", f.StopMovingOrSizing)
-    if f.SetBackdrop then
-        f:SetBackdrop({ bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-            edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border", tile = true, tileSize = 32, edgeSize = 32,
-            insets = { left = 11, right = 12, top = 12, bottom = 11 } })
-    end
+    ns.DialogBackdrop(f)
     tinsert(UISpecialFrames, "AudioFlipWhatsNew") -- Escape closes it
     local icon = f:CreateTexture(nil, "ARTWORK")
     icon:SetSize(32, 32)
