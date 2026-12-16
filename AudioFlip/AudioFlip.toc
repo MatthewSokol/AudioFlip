@@ -6,7 +6,7 @@
 ## SavedVariables: AudioFlipDB
 ## Category: Data Broker
 ## IconTexture: Interface\AddOns\AudioFlip\Media\Icon
-## X-Website: https://github.com/MatthewSokol/AudioFlip
+## X-Website: https://www.curseforge.com/projects/1845609
 ## X-Curse-Project-ID: 1845609
 ## X-License: MIT
 
