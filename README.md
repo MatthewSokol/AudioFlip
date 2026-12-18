@@ -58,10 +58,6 @@ Ten icons: a speaker and headphones in each of silver, blue, purple, gold and re
 
 It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.
 
-![What's new](docs/screenshots/whatsnew.png)
-
-*After each update: what's new, with a Take the tour button.*
-
 ## Commands
 
 `/aflip` or `/audioflip` opens the setup window; `/aflip help` lists every command:

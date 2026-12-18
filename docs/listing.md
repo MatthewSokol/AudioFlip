@@ -29,7 +29,6 @@ docs/logo.png
 - docs/screenshots/tooltip.png | Hover: the output in use, every channel, and your rotation.
 - docs/screenshots/menu.png | Shift + right-click: pick any output, or change its icon.
 - docs/screenshots/demo.png | /aflip demo: a two-minute tour of every feature on pretend outputs; nothing is saved.
-- docs/screenshots/whatsnew.png | After each update: what's new, with a Take the tour button.
 
 ## Description
 README.md
