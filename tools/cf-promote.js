@@ -3,7 +3,7 @@
 //   node tools/cf-promote.js --file-id <id> --version <X.Y.Z> [--changelog <md>] [--dry-run]
 // Env: CF_API_KEY (a GitHub secret). --dry-run only checks the token and uploads nothing.
 // It also renames the file to "AudioFlip X.Y.Z": a Beta upload is named "... (Beta)", and changing the
-// type alone keeps that name. --changelog replaces the file's changelog (the release notes, with known issues).
+// type alone keeps that name. --changelog only prints the notes: CurseForge keeps the upload's changelog (see below).
 // CurseForge's upload API: POST /api/projects/<project>/update-file with a multipart "metadata" field.
 const fs = require("fs"), path = require("path");
 const args = process.argv.slice(2);
@@ -32,8 +32,9 @@ const API = "https://wow.curseforge.com/api", headers = { "X-Api-Token": token }
 ${changelog}`);
   if (dry) { console.log("Dry run: nothing changed."); return; }
   const form = new FormData();
-  form.append("metadata", JSON.stringify({ fileID: fileId, releaseType: "release", displayName,
-    ...(changelog ? { changelog, changelogType: "markdown" } : {}) }));
+  // Only the type and the name: with a changelog in the same update, CurseForge answered 200 but kept the file a
+  // Beta (1.1.0, twice). The upload already carries the release notes, known issues included.
+  form.append("metadata", JSON.stringify({ fileID: fileId, releaseType: "release", displayName }));
   const u = await fetch(`${API}/projects/${project}/update-file`, { method: "POST", headers, body: form });
   const body = await u.text();
   if (!u.ok) fail(`update-file: ${u.status} ${body.slice(0, 500)}`);
