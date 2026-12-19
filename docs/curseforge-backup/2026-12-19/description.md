@@ -1,0 +1,52 @@
+Switch the game's sound output between speakers and headphones from a button on Titan Panel or Bazooka, and each output keeps its own volume. For WoW Forever.
+
+_Right-click the bar button: the sound flips between your outputs, and the icon and color follow._
+
+## What makes Audio Flip different
+
+*   It lives on your bar. Good sound-device switchers already exist, but none of them sit on Titan Panel or Bazooka; Audio Flip is a Broker button, so it does.
+*   Right-click flips between just the outputs in your rotation, not every device Windows knows about.
+*   Each output has its own icon on the bar, so you see at a glance which one is on.
+*   Each output comes back with its own mix (master, effects, music, ambience, dialog, and which are on), however you changed it.
+
+## Setup
+
+The first time you log in, Audio Flip shows a bank of icons and your outputs. Drag an icon onto each output you use (or click the icon, then the output): those are your rotation. Drag an icon to another output to move it, back onto the bank or right-click the output to take it out. Press Done, and you're set.
+
+_Drag an icon onto each output you use: those are your rotation._
+
+Ten icons: a speaker and headphones in each of silver, blue, purple, gold and red.
+
+## On the bar
+
+*   **Left-click:** a mixer for the output you're using: Master, Effects, Music, Ambience and Dialog, each with a slider (the mouse wheel works on it too) and an on/off box. The whole mix is saved for that output.
+*   **Right-click:** flip to the next output in your rotation, with the mix you last used on it.
+*   **Shift + right-click:** a menu of every output: pick one, or change its icon. Setup… reopens the setup window.
+*   **Hover:** the output, every channel's volume and your rotation.
+
+_Left-click: each output keeps its own Master, Effects, Music, Ambience and Dialog._
+
+_Hover: the output in use, every channel, and your rotation._
+
+_Shift + right-click: pick any output, or change its icon._
+
+It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.
+
+## Commands
+
+`/aflip` or `/audioflip` opens the setup window; `/aflip help` lists every command:
+
+*   `/aflip flip`: the next output in the rotation. `/aflip list`, `/aflip use <number>`: every output, and switch to one.
+*   `/aflip icon <number> <icon|none>`: give an output an icon (puts it in the rotation), or take it away.
+*   `/aflip volume` lists every channel; `/aflip volume [master|sfx|music|ambience|dialog] 0-100|on|off` sets one; `/aflip up`, `/aflip down`: master 5%.
+*   `/aflip log off|basic|verbose`: chat logging.
+
+Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, mixer.
+
+## Support
+
+Report bugs and ideas in the CurseForge comments.
+
+## License
+
+MIT. Embeds LibStub, CallbackHandler-1.0 and LibDataBroker-1.1, each under its own license.

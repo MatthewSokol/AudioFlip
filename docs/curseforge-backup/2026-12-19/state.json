@@ -1,0 +1,49 @@
+{
+  "project": 1845609,
+  "readAt": "2026-12-19T19:12:31.038Z",
+  "source": "author pages (read only): description editor, media gallery, relations, general settings",
+  "gallery": [
+    {
+      "title": "Flip between outputs",
+      "caption": "Right-click the bar button: the sound flips between your outputs, and the icon and color follow.",
+      "featured": true,
+      "file": "gallery/flip-png.png",
+      "url": "https://media.forgecdn.net/attachments/2317/48/flip-png.png"
+    },
+    {
+      "title": "Setup: drag icons onto your outputs",
+      "caption": "Drag an icon onto each output you use: those are your rotation. Drag it to another output to move it, or right-click an output to take it out.",
+      "featured": false,
+      "file": "gallery/setup-png.png",
+      "url": "https://media.forgecdn.net/attachments/2317/46/setup-png.png"
+    },
+    {
+      "title": "Mixer for each output",
+      "caption": "Left-click the bar button: each output keeps its own Master, Effects, Music, Ambience and Dialog, and which of them are on.",
+      "featured": false,
+      "file": "gallery/mixer-png.png",
+      "url": "https://media.forgecdn.net/attachments/2317/45/mixer-png.png"
+    },
+    {
+      "title": "Tooltip",
+      "caption": "Hover the bar button: the output in use, every channel's volume, and your rotation.",
+      "featured": false,
+      "file": "gallery/tooltip-png.png",
+      "url": "https://media.forgecdn.net/attachments/2317/47/tooltip-png.png"
+    },
+    {
+      "title": "Every output in one menu",
+      "caption": "Shift + right-click the bar button: switch to any output, or change its icon.",
+      "featured": false,
+      "file": "gallery/menu-png.png",
+      "url": "https://media.forgecdn.net/attachments/2317/49/menu-png.png"
+    }
+  ],
+  "relations": [],
+  "general": {
+    "name": "Audio Flip: Sound Output Switcher",
+    "slug": "audio-flip-sound-output-switcher",
+    "summary": "Switch the game's sound between speakers and headphones from Titan Panel or Bazooka, each device at its own volume.",
+    "mainCategory": "Audio & Video"
+  }
+}
