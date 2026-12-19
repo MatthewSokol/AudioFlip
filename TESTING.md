@@ -36,12 +36,12 @@ Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it)
 
 ### 2.2 Demo tour and What's new (#20 to #23) [beta]
 
-- [ ] 2.2.21.1 After a full game restart, `/aflip demo`: the tour panel opens beside the setup window (DEMO in both titles) with pretend outputs; Next through all 7 steps: the mixer, the flip to Demo Speakers (Music back on at 50%), the Shift + right-click menu, the bar button text says DEMO. [beta]
-- [ ] 2.2.21.2 During the tour, right-click the bar button, move a mixer slider, `/aflip volume 10`: your real sound never changes (no switch, no volume change). End tour: your own output, mix and settings are back. [beta]
-- [ ] 2.2.22.1 After the full restart onto this build, about 5 s after login: the What's new window (1.1.0: the demo tour and this window), Take the tour starts step 1/7; `/reload` doesn't show it again; `/aflip whatsnew` does. [beta]
+- [ ] 2.2.21.1 After a full game restart, `/aflip demo`: the tour panel opens beside the setup window (DEMO in both titles) with pretend outputs; Next through all 7 steps: the mixer, the flip to Demo Speakers (Music back on at 50%), the Shift + right-click menu, the bar button text says DEMO. [backlog]
+- [ ] 2.2.21.2 During the tour, right-click the bar button, move a mixer slider, `/aflip volume 10`: your real sound never changes (no switch, no volume change). End tour: your own output, mix and settings are back. [backlog]
+- [ ] 2.2.22.1 After the full restart onto this build, about 5 s after login: the What's new window (1.1.0: the demo tour and this window), Take the tour starts step 1/7; `/reload` doesn't show it again; `/aflip whatsnew` does. [backlog]
 - [ ] 2.2.22.2 Fresh install (clean profile): the setup window opens with a Take the tour button, and no What's new window. *needs a clean install*
 
 ### 2.3 Fixes from screenshot review (#24, #26) [beta]
 
-- [ ] 2.3.1 Hover the bar button so its tooltip shows, then right-click without moving the mouse: the tooltip switches to the other output (Device and Master follow the button). [beta]
-- [ ] 2.3.2 Open the mixer over a busy scene (bright spell effects or another addon's text behind it): nothing shows through behind the sliders. [beta]
+- [ ] 2.3.1 Hover the bar button so its tooltip shows, then right-click without moving the mouse: the tooltip switches to the other output (Device and Master follow the button). [backlog]
+- [ ] 2.3.2 Open the mixer over a busy scene (bright spell effects or another addon's text behind it): nothing shows through behind the sliders. [backlog]
