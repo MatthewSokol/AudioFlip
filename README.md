@@ -72,6 +72,21 @@ It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and ot
 
 Key bindings (Options > Keybindings > AddOns > Audio Flip): flip, volume up, volume down, mixer.
 
+<!-- feature-status:start -->
+## Feature status
+
+### Released
+
+- **A demo tour:** `/aflip demo` shows every feature in two minutes, in the real setup window, mixer, menu and bar button, on pretend outputs. A small panel steps you through (Back, Next, End tour); every Audio Flip frame says DEMO while it runs, your real sound never changes, and nothing is saved.
+- **What's new after each update:** a small window with the highlights of each version since the one you last saw, and a Take the tour button. `/aflip whatsnew` shows it again. On a fresh install the setup window welcomes you, now with its own Take the tour button.
+- A bar button for Titan Panel and Bazooka (any LibDataBroker display): left-click for the mixer, right-click to flip to the next output in your rotation, Shift + right-click for a menu of every output and its icon.
+- Each output keeps its own mix: Master, Effects, Music, Ambience and Dialog volumes, and which of them are on. Left-click the bar button for the mixer.
+- Give an output one of ten icons (a speaker or headphones in five colors) to put it in your rotation: the bar shows the output in use with its icon and in its color.
+- A setup window on first login: drag icons from a bank onto your outputs (or click, then click) to build your rotation; drag them off or right-click to take an output out. Also the chat log level. Shift + right-click > Setup opens it again.
+- Slash commands (`/aflip flip`, `list`, `use`, `icon`, `volume`, `up`, `down`, `log`) and key bindings for flip, volume up and down, and the slider.
+
+<!-- feature-status:end -->
+
 ## Support
 
 Report bugs and ideas in the CurseForge comments.
