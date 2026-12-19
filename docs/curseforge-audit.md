@@ -26,7 +26,7 @@ Every change made to this project's CurseForge pages through the browser: the pl
   - 3.4.6 Relations: add Optional Dependency Bazooka
 - **Approved:** 19 of 19 rows ticked on the plan page and "Proceed with UI driven update" clicked 2026-12-19 18:50 UTC (ticked content matched each row's hash). Then every row of sections 3-15 was approved in chat: "Ok all are approved, run them all then give me the validation page".
 - **Backup:** `docs/curseforge-backup/2026-12-19/`: the live description, gallery (images, titles, captions, featured), relations and general settings as read at 19:12 UTC, before any change.
-- **Done (19:30 UTC):** signed in and on project 1845609 checked first; then:
+- **Done (2026-12-19, after the backup above; finished by 20:10 UTC):** signed in and on project 1845609 checked first; then:
   - 3.1.1-3.1.5 deleted 5 (server list empty)
   - 3.2.1-3.2.7 uploaded 7, titles/captions/featured read back twice
   - 3.3.1 description saved, words and URLs match after reload
