@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Fixed
 
 - **Bar tooltip:** it now updates while open, so a right-click flip no longer leaves it showing the output you just left.
