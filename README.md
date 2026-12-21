@@ -58,6 +58,8 @@ Ten icons: a speaker and headphones in each of silver, blue, purple, gold and re
 
 It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.
 
+With LagLens installed (optional), each switch of the sound output shows in its lag snapshots, with how long the game took to restart its sound, so a hitch right after a flip is easy to explain.
+
 ## Commands
 
 `/aflip` or `/audioflip` opens the setup window; `/aflip help` lists every command:
