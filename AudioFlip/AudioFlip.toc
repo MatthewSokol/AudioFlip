@@ -4,6 +4,7 @@
 ## Author: ViperXpyro
 ## Version: @project-version@
 ## SavedVariables: AudioFlipDB
+## OptionalDeps: LagLens
 ## Category: Data Broker
 ## IconTexture: Interface\AddOns\AudioFlip\Media\Icon
 ## X-Website: https://www.curseforge.com/projects/1845609
@@ -16,6 +17,7 @@ Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
 
 Core.lua
 Devices.lua
+LagLens.lua
 Colors.lua
 Setup.lua
 Mixer.lua
