@@ -129,8 +129,10 @@ C_AddOns = {
 local OPTIONAL = { BINDINGS_XML = true, AudioFlipDB = true, LibStub = true, LibDataBroker = true, Settings = true, AddonCompartmentFrame = true,
   UIDropDownMenu_Initialize = true, CloseDropDownMenus = true, ToggleDropDownMenu = true,
   UIDropDownMenu_CreateInfo = true, UIDropDownMenu_AddButton = true, BackdropTemplateMixin = true,
-  UIDROPDOWNMENU_MENU_VALUE = true, UIDropDownMenu_SetWidth = true, UIDropDownMenu_SetText = true }
+  UIDROPDOWNMENU_MENU_VALUE = true, UIDropDownMenu_SetWidth = true, UIDropDownMenu_SetText = true, LagLens = true }
 UISpecialFrames = {}
+STUB_NOW = 1000
+function GetTimePreciseSec() STUB_NOW = STUB_NOW + 0.012; return STUB_NOW end
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end
   print("UNDEFINED global read: " .. tostring(k))
