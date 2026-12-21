@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **LagLens context:** with LagLens installed, each switch of the sound output shows in its lag reports (the game restarts its sound system then, which can stall it for a moment), with how long the restart took, how many outputs there are and how many are in your rotation. Nothing changes without LagLens.
+
 ## [1.1.0] - 2026-12-19
 
 ### Fixed
