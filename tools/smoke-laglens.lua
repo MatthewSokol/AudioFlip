@@ -5,11 +5,12 @@ DEVICES = { "System Default", "Speakers (Test Audio)", "Headphones (Test USB)" }
 CVARS.Sound_OutputDriverIndex = "1"
 
 -- A pretend LagLens that records what Audio Flip tells it.
-local counts, marks, provided = {}, {}, {}
+local counts, marks, provided, times = {}, {}, {}, {}
 LagLens = {
   Count = function(addon, key, n) counts[#counts + 1] = { addon, key, n } end,
   Mark = function(addon, text) marks[#marks + 1] = { addon, text } end,
   Provide = function(addon, fn) provided[addon] = fn end,
+  Time = function(addon, ms) times[#times + 1] = { addon, ms } end,
 }
 local ns = LOGIN()
 AudioFlipDB.setupDone = true
@@ -27,6 +28,7 @@ EXPECT("one count: soundRestart", #counts == 1 and counts[1][1] == "AudioFlip" a
   and counts[1][3] == 1)
 EXPECT("one mark", #marks == 1 and marks[1][1] == "AudioFlip" and marks[1][2]:find("restarted", 1, true))
 local s1 = provided.AudioFlip("snapshot")
+EXPECT("restart time reported as own time", #times == 1 and times[1][1] == "AudioFlip" and math.abs(times[1][2] - s1.lastRestartMs) < 1)
 EXPECT("state: one restart, timed", s1.soundRestarts == 1 and type(s1.lastRestartMs) == "number" and s1.lastRestartMs >= 0)
 EXPECT("state: age is a number", type(s1.lastRestartAgeSec) == "number")
 local s2 = provided.AudioFlip("api")
@@ -45,7 +47,7 @@ EXPECT("state: plain and small", plain and n <= 20, n)
 ns.demo = true
 EXPECT("refused restart", ns.gameSource.Restart() == false)
 ns.demo = nil
-EXPECT("refused restart not counted", #counts == 1 and provided.AudioFlip("api").soundRestarts == 1)
+EXPECT("refused restart not counted", #counts == 1 and #times == 1 and provided.AudioFlip("api").soundRestarts == 1)
 
 -- Without LagLens: a switch still works, and the state still reads.
 LagLens = nil

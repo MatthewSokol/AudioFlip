@@ -18,6 +18,9 @@ ns.gameSource.Restart = function()
         restarts = restarts + 1
         if t0 then lastMs, lastAt = (clock() - t0) * 1000, clock() end
         local LL = LagLens
+        -- The stall belongs to Audio Flip, but the profiler charges it to the bar addon whose button ran it (or to
+        -- none, from a menu or the chat box), so it is reported as Audio Flip's own time. LagLens 0.2.0 has no Time.
+        if t0 and LL and LL.Time then LL.Time(ADDON, lastMs) end
         if LL and LL.Count then LL.Count(ADDON, "soundRestart", 1) end
         if LL and LL.Mark then LL.Mark(ADDON, "sound system restarted (output switch)") end
     end
