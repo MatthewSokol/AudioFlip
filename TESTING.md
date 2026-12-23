@@ -45,3 +45,9 @@ Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it)
 
 - [ ] 2.3.1 Hover the bar button so its tooltip shows, then right-click without moving the mouse: the tooltip switches to the other output (Device and Master follow the button). [backlog] [P2]
 - [ ] 2.3.2 Open the mixer over a busy scene (bright spell effects or another addon's text behind it): nothing shows through behind the sliders. [backlog] [P2]
+
+### 2.4 LagLens context [beta]
+
+- [ ] 2.4.1 With LagLens on, right-click the bar button twice (flip and back), then `/laglens api`: Audio Flip is listed with outputs, rotation, soundRestarts 2 and lastRestartMs; no Lua errors. [beta] [P1]
+- [ ] 2.4.3 With LagLens on, flip a few times until a hitch snapshot is taken (or `/laglens snap test` right after a flip), then `/laglens`: the snapshot lists Audio Flip under "Addons' own time in the slow frame" with about the restart's time, not only Titan Panel. [release] [P2]
+- [ ] 2.4.2 Without LagLens (disabled at character select): flipping works as before, no Lua errors. [release] [P2]
