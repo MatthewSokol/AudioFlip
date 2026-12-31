@@ -6,6 +6,10 @@
 
 - **LagLens context:** with LagLens installed, each switch of the sound output shows in its lag reports (the game restarts its sound system then, which can stall it for a moment), with how long the restart took, how many outputs there are and how many are in your rotation. Nothing changes without LagLens.
 
+### Fixed
+
+- **Outputs after Windows changes its default:** Audio Flip now finds the output in use by its name. Before, a flip after Windows changed its default output could save your volumes under the wrong output (overwriting its own mix) or switch to the output already in use.
+
 ## [1.1.0] - 2026-12-19
 
 ### Fixed

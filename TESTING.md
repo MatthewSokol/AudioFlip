@@ -51,3 +51,8 @@ Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it)
 - [ ] 2.4.1 With LagLens on, right-click the bar button twice (flip and back), then `/laglens api`: Audio Flip is listed with outputs, rotation, soundRestarts 2 and lastRestartMs; no Lua errors. [beta] [P1]
 - [ ] 2.4.3 With LagLens on, flip a few times until a hitch snapshot is taken, then `/laglens`: the snapshot shows the mark "sound restart: 0.xx s" right after "sound system restarted", about as long as the slow frame. [release] [P2]
 - [ ] 2.4.2 Without LagLens (disabled at character select): flipping works as before, no Lua errors. [release] [P2]
+
+### 2.5 Output found by name after Windows changes its default [beta]
+
+- [ ] 2.5.1 In Windows, make another output the default (Sound settings), start the game, then `/dump GetCVar("Sound_OutputDriverIndex"), GetCVar("Sound_OutputDriverName")`: note both, and which output plays. The name is not nil. [beta] [P1]
+- [ ] 2.5.2 Then right-click the bar button: it switches to the other output in your rotation (you hear it change), and the tooltip names it. Flip back: each output has its own mix (`/aflip` mixer). No Lua errors. [beta] [P1]
