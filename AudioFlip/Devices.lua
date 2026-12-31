@@ -40,6 +40,9 @@ function ns.CurrentIndex()
     local n = tonumber(ns.src.Get(DRIVER)) or 0
     local name = ns.src.Get(DRIVER_NAME)
     if (name == nil or name == "") and wrote.index == n then name = wrote.name end
+    -- The number moved but the name is still the one Audio Flip wrote: something else (the game's Options) picked
+    -- an output and left the name behind, so the number counts. A reordered list never moves the number.
+    if wrote.index and wrote.index ~= n and name == wrote.name then name = nil end
     return name and name ~= "" and ns.IndexOf(name) or n
 end
 function ns.CurrentName() return ns.DriverName(ns.CurrentIndex()) or "?" end

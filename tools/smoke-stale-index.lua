@@ -27,6 +27,11 @@ restarts = RESTARTS
 EXPECT("switch to the speakers at the number already set", ns.SwitchTo(2) and RESTARTS == restarts + 1)
 EXPECT("now the speakers", ns.CurrentName() == SPK)
 
+-- The game's Options pick another output and write only the number: the old name doesn't win.
+CVARS.Sound_OutputDriverIndex = "1"
+EXPECT("Options changed the number only: the number", ns.CurrentName() == STEAM, ns.CurrentName())
+CVARS.Sound_OutputDriverIndex = "2"
+
 -- A client without the name setting: the name Audio Flip wrote last counts while the number is still the one it wrote.
 CVARS.Sound_OutputDriverName = nil
 ns.SwitchTo(3)

@@ -54,5 +54,5 @@ Tags: **auto executed** (Claude runs it), **auto validated** (a check proves it)
 
 ### 2.5 Output found by name after Windows changes its default [beta]
 
-- [ ] 2.5.1 In Windows, make another output the default (Sound settings), start the game, then `/dump GetCVar("Sound_OutputDriverIndex"), GetCVar("Sound_OutputDriverName")`: note both, and which output plays. The name is not nil. [beta] [P1]
+- [ ] 2.5.1 In Windows, make another output the default (Sound settings), start the game, then `/dump GetCVar("Sound_OutputDriverIndex"), GetCVar("Sound_OutputDriverName")`: note both, and which output plays. The name is not nil. Then pick another output in the game's own Options (Sound) and `/dump` again: both values name the new output. [beta] [P1]
 - [ ] 2.5.2 Then right-click the bar button: it switches to the other output in your rotation (you hear it change), and the tooltip names it. Flip back: each output has its own mix (`/aflip` mixer). No Lua errors. [beta] [P1]
