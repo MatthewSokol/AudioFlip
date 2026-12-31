@@ -27,8 +27,12 @@ EXPECT("switch restarted the sound", RESTARTS == restarts + 1)
 EXPECT("one count: soundRestart", #counts == 1 and counts[1][1] == "AudioFlip" and counts[1][2] == "soundRestart"
   and counts[1][3] == 1)
 EXPECT("one mark", #marks == 1 and marks[1][1] == "AudioFlip" and marks[1][2]:find("restarted", 1, true))
+local s0b = provided.AudioFlip("snapshot")
+EXPECT("not timed until the next frame", s0b.soundRestarts == 1 and s0b.lastRestartMs == nil)
+RUN_TIMERS()
+EXPECT("next frame: a mark with the length", #marks == 2 and marks[2][2]:find("^sound restart: %d+%.%d%d s$"), marks[2] and marks[2][2])
+EXPECT("no Time sent (LagLens would book it to the wrong frame)", #times == 0)
 local s1 = provided.AudioFlip("snapshot")
-EXPECT("restart time reported as own time", #times == 1 and times[1][1] == "AudioFlip" and math.abs(times[1][2] - s1.lastRestartMs) < 1)
 EXPECT("state: one restart, timed", s1.soundRestarts == 1 and type(s1.lastRestartMs) == "number" and s1.lastRestartMs >= 0)
 EXPECT("state: age is a number", type(s1.lastRestartAgeSec) == "number")
 local s2 = provided.AudioFlip("api")
@@ -47,11 +51,12 @@ EXPECT("state: plain and small", plain and n <= 20, n)
 ns.demo = true
 EXPECT("refused restart", ns.gameSource.Restart() == false)
 ns.demo = nil
-EXPECT("refused restart not counted", #counts == 1 and #times == 1 and provided.AudioFlip("api").soundRestarts == 1)
+EXPECT("refused restart not counted", #counts == 1 and #marks == 2 and provided.AudioFlip("api").soundRestarts == 1)
 
 -- Without LagLens: a switch still works, and the state still reads.
 LagLens = nil
 restarts = RESTARTS
 CALL("SwitchTo without LagLens", ns.SwitchTo, 1)
+RUN_TIMERS()
 EXPECT("switch without LagLens", RESTARTS == restarts + 1 and ns.LagLensState().soundRestarts == 2)
-EXPECT("nothing more sent", #counts == 1 and #marks == 1)
+EXPECT("nothing more sent", #counts == 1 and #marks == 2 and #times == 0)

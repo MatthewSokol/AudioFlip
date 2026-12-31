@@ -1,6 +1,6 @@
 -- Context for LagLens (the lag snapshot recorder; optional, see its API.md): a flip restarts the game's sound
--- system, which can stall the game for a moment, so each restart is counted, marked and timed, and LagLens's
--- snapshots can read how many outputs and rotation entries there are. Every call is guarded: without LagLens (or
+-- system, which can stall the game for a moment, so each restart is counted and marked, with how long the game
+-- took (read in the next frame), and LagLens's snapshots can read how many outputs and rotation entries there are. Every call is guarded: without LagLens (or
 -- with an older one) nothing here does anything but keep the numbers.
 local _, ns = ...
 local ADDON = "AudioFlip"
@@ -9,20 +9,27 @@ local clock = GetTimePreciseSec
 local restarts, lastMs, lastAt = 0, nil, nil
 
 -- Wrap the game's own sound restart (Devices.lua): ns.src is this same table unless the tour has swapped it, so
--- the tour's pretend restarts are never counted.
+-- the tour's pretend restarts are never counted. The call itself returns at once: the game restarts its sound after
+-- it, before the next frame. So the clock is read again in the next frame, and that length (the stall a player
+-- feels) goes into its own mark and the state. It isn't sent as LagLens.Time: LagLens books Time to the frame it
+-- arrives in, which by then is the frame after the stall.
 local restart = ns.gameSource.Restart
 ns.gameSource.Restart = function()
     local t0 = clock and clock()
     local ok = restart()
     if ok then
         restarts = restarts + 1
-        if t0 then lastMs, lastAt = (clock() - t0) * 1000, clock() end
         local LL = LagLens
-        -- The stall belongs to Audio Flip, but the profiler charges it to the bar addon whose button ran it (or to
-        -- none, from a menu or the chat box), so it is reported as Audio Flip's own time. LagLens 0.2.0 has no Time.
-        if t0 and LL and LL.Time then LL.Time(ADDON, lastMs) end
         if LL and LL.Count then LL.Count(ADDON, "soundRestart", 1) end
         if LL and LL.Mark then LL.Mark(ADDON, "sound system restarted (output switch)") end
+        if t0 and C_Timer then
+            C_Timer.After(0, function()
+                local now = clock()
+                lastMs, lastAt = (now - t0) * 1000, now
+                local L = LagLens
+                if L and L.Mark then L.Mark(ADDON, ("sound restart: %.2f s"):format(lastMs / 1000)) end
+            end)
+        end
     end
     return ok
 end
