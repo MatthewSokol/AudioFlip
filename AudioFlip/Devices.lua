@@ -3,6 +3,8 @@
 local _, ns = ...
 
 local DRIVER = "Sound_OutputDriverIndex"
+local DRIVER_NAME = "Sound_OutputDriverName" -- the name the game keeps next to the number (not on every client)
+local wrote = {} -- the number and name Audio Flip set last, for a client without DRIVER_NAME
 
 -- Everything Audio Flip reads from or does to the game's sound goes through ns.src: the game's own (below), or the
 -- demo tour's pretend outputs (Demo.lua), which it swaps in so the tour never changes your real sound.
@@ -31,7 +33,18 @@ function ns.Devices()
     end
     return list
 end
-function ns.CurrentIndex() return tonumber(ns.src.Get(DRIVER)) or 0 end
+-- The output in use, by name: the number alone goes stale when Windows changes its default output (the game lists
+-- 0 System Default, 1 Windows' default, then the rest, and keeps the saved number). The number counts only when no
+-- name is known or that name isn't in the list.
+function ns.CurrentIndex()
+    local n = tonumber(ns.src.Get(DRIVER)) or 0
+    local name = ns.src.Get(DRIVER_NAME)
+    if (name == nil or name == "") and wrote.index == n then name = wrote.name end
+    -- The number moved but the name is still the one Audio Flip wrote: something else (the game's Options) picked
+    -- an output and left the name behind, so the number counts. A reordered list never moves the number.
+    if wrote.index and wrote.index ~= n and name == wrote.name then name = nil end
+    return name and name ~= "" and ns.IndexOf(name) or n
+end
 function ns.CurrentName() return ns.DriverName(ns.CurrentIndex()) or "?" end
 function ns.IndexOf(name)
     for _, d in ipairs(ns.Devices()) do if d.name == name then return d.index end end
@@ -115,7 +128,9 @@ function ns.SwitchTo(index)
     if not name then return false end
     if index == ns.CurrentIndex() then return true end
     Capture(ns.CurrentName())
+    if ns.src.Get(DRIVER_NAME) ~= nil then ns.src.Set(DRIVER_NAME, name) end
     ns.src.Set(DRIVER, index)
+    wrote.index, wrote.name = index, name
     ns.src.Restart()
     Apply(name)
     ns.Log("basic", ("sound now on %s at %s."):format(name, ns.Percent()))
