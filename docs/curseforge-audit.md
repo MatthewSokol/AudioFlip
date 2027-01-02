@@ -43,3 +43,15 @@ Every change made to this project's CurseForge pages through the browser: the pl
 - **Done (2026-12-20, finished by 18:07 UTC):** sign-in checked first; social link added and General saved ("Changes saved successfully"); source set to GitHub with the repo URL and saved. Read back: social link GitHub (type 13) https://github.com/MatthewSokol/AudioFlip; source host GitHub, https://github.com/MatthewSokol/AudioFlip, no automatic packaging.
 - **Not done:** nothing.
 - **Validation:** pending: the validation page, checked in incognito.
+
+## 2027-01-02: LagLens default relation (project 1845609)
+
+- **Plan:** https://claude.ai/artifact/7HSTQCUjorZvWipuGTATEA, rows 11.1:
+  - 11.1 LagLens (1888231) as an Optional Dependency by default
+- **Approved:** every row ticked and "Proceed with UI driven update" clicked 2027-01-02 02:16:46 UTC; what was ticked matched each row.
+- **Backup:** `docs/curseforge-backup/2027-01-02/`: description, summary, relations and newest files, read 02:35:51 UTC, before any change.
+- **Done (project id and sign-in checked first):**
+  - 11.1 saved and read back 02:38:50 UTC; the other five relations are unchanged.
+- **Not done:** nothing in the plan. Adding the relations to the 1.1.0 file was not in the plan and was not done.
+- **Public pages:** at 02:54 UTC, signed out, the relations page listed nothing, as it reads the newest file (1.1.0), which has no relations of its own. The defaults show from the next upload on.
+- **Validation:** https://claude.ai/artifact/PixM95DRUgK2aeUt25GbRp, section 12, pending the user's check.
