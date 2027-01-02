@@ -1,0 +1,57 @@
+<p>Switch the game's sound output between speakers and headphones from a button on Titan Panel or Bazooka, and
+each output keeps its own volume. For WoW Forever.</p>
+<h2>What makes Audio Flip different</h2>
+<ul>
+<li>It lives on your bar. Good sound-device switchers already exist, but none of them sit on Titan Panel or
+Bazooka; Audio Flip is a Broker button, so it does.</li>
+<li>Right-click flips between just the outputs in your rotation, not every device Windows knows about.</li>
+<li>Each output has its own icon on the bar, so you see at a glance which one is on.</li>
+<li>Each output comes back with its own mix (master, effects, music, ambience, dialog, and which are on), however
+you changed it.</li>
+</ul>
+<h2>Setup</h2>
+<p>New here? Type <code>/aflip demo</code> for a two-minute tour of every feature, on pretend outputs: your real sound
+never changes.</p>
+<p>The first time you log in, Audio Flip shows a bank of icons and your outputs. Drag an icon onto each output you
+use (or click the icon, then the output): those are your rotation. Drag an icon to another output to move it,
+back onto the bank or right-click the output to take it out. Press Done, and you're set.</p>
+<p>Ten icons: a speaker and headphones in each of silver, blue, purple, gold and red.</p>
+<h2>On the bar</h2>
+<ul>
+<li><strong>Left-click:</strong> a mixer for the output you're using: Master, Effects, Music, Ambience and Dialog, each with
+a slider (the mouse wheel works on it too) and an on/off box. The whole mix is saved for that output.</li>
+<li><strong>Right-click:</strong> flip to the next output in your rotation, with the mix you last used on it.</li>
+<li><strong>Shift + right-click:</strong> a menu of every output: pick one, or change its icon. Setup… reopens the setup
+window.</li>
+<li><strong>Hover:</strong> the output, every channel's volume and your rotation.</li>
+</ul>
+<p>It works on any LibDataBroker display: Titan Panel, Bazooka, ChocolateBar and others.</p>
+<h2>Commands</h2>
+<p><code>/aflip</code> or <code>/audioflip</code> opens the setup window; <code>/aflip help</code> lists every command:</p>
+<ul>
+<li><code>/aflip flip</code>: the next output in the rotation. <code>/aflip list</code>, <code>/aflip use &lt;number&gt;</code>: every output, and switch
+to one.</li>
+<li><code>/aflip icon &lt;number&gt; &lt;icon|none&gt;</code>: give an output an icon (puts it in the rotation), or take it away.</li>
+<li><code>/aflip volume</code> lists every channel; <code>/aflip volume [master|sfx|music|ambience|dialog] 0-100|on|off</code> sets one;
+<code>/aflip up</code>, <code>/aflip down</code>: master 5%.</li>
+<li><code>/aflip demo</code>: the tour (<code>next</code>, <code>back</code>, <code>off</code>). <code>/aflip whatsnew</code>: what's new in this version.</li>
+<li><code>/aflip log off|basic|verbose</code>: chat logging.</li>
+</ul>
+<p>Key bindings (Options &gt; Keybindings &gt; AddOns &gt; Audio Flip): flip, volume up, volume down, mixer.</p>
+
+<h2>Feature status</h2>
+<h3>Released</h3>
+<ul>
+<li><strong>A demo tour:</strong> <code>/aflip demo</code> shows every feature in two minutes, in the real setup window, mixer, menu and bar button, on pretend outputs. A small panel steps you through (Back, Next, End tour); every Audio Flip frame says DEMO while it runs, your real sound never changes, and nothing is saved.</li>
+<li><strong>What's new after each update:</strong> a small window with the highlights of each version since the one you last saw, and a Take the tour button. <code>/aflip whatsnew</code> shows it again. On a fresh install the setup window welcomes you, now with its own Take the tour button.</li>
+<li>A bar button for Titan Panel and Bazooka (any LibDataBroker display): left-click for the mixer, right-click to flip to the next output in your rotation, Shift + right-click for a menu of every output and its icon.</li>
+<li>Each output keeps its own mix: Master, Effects, Music, Ambience and Dialog volumes, and which of them are on. Left-click the bar button for the mixer.</li>
+<li>Give an output one of ten icons (a speaker or headphones in five colors) to put it in your rotation: the bar shows the output in use with its icon and in its color.</li>
+<li>A setup window on first login: drag icons from a bank onto your outputs (or click, then click) to build your rotation; drag them off or right-click to take an output out. Also the chat log level. Shift + right-click &gt; Setup opens it again.</li>
+<li>Slash commands (<code>/aflip flip</code>, <code>list</code>, <code>use</code>, <code>icon</code>, <code>volume</code>, <code>up</code>, <code>down</code>, <code>log</code>) and key bindings for flip, volume up and down, and the slider.</li>
+</ul>
+
+<h2>Support</h2>
+<p>Report bugs and ideas in the CurseForge comments.</p>
+<h2>License</h2>
+<p>MIT. Embeds LibStub, CallbackHandler-1.0 and LibDataBroker-1.1, each under its own license.</p>

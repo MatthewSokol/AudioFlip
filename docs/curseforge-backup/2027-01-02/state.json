@@ -1,0 +1,63 @@
+{
+  "project": 1845609,
+  "readAt": "2027-01-02T02:35:51.323Z",
+  "name": "Audio Flip: Sound Output Switcher",
+  "slug": "audio-flip-sound-output-switcher",
+  "summary": "Switch the game's sound between speakers and headphones from Titan Panel or Bazooka, each device at its own volume.",
+  "defaultRelations": [
+    [
+      20695,
+      "Bazooka",
+      2
+    ],
+    [
+      489,
+      "Titan Panel",
+      2
+    ],
+    [
+      20113,
+      "LibDataBroker-1.1",
+      1
+    ],
+    [
+      15049,
+      "CallbackHandler-1.0",
+      1
+    ],
+    [
+      14328,
+      "LibStub",
+      1
+    ]
+  ],
+  "files": [
+    {
+      "displayName": "AudioFlip 1.1.0",
+      "fileName": "AudioFlip-1.1.0.zip",
+      "gameVersions": [
+        "1.60.1"
+      ],
+      "id": 10428597,
+      "releaseType": 1
+    },
+    {
+      "displayName": "AudioFlip 1.0.0",
+      "fileName": "AudioFlip-1.0.0.zip",
+      "gameVersions": [
+        "1.60.1"
+      ],
+      "id": 10236971,
+      "releaseType": 1
+    },
+    {
+      "displayName": "AudioFlip 0.1.1 (Beta)",
+      "fileName": "AudioFlip-0.1.1.zip",
+      "gameVersions": [
+        "1.60.1"
+      ],
+      "id": 9959452,
+      "releaseType": 2
+    }
+  ]
+}
